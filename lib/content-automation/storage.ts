@@ -1,3 +1,4 @@
+import { industryEditions } from "./industryEditions";
 import "server-only";
 
 import { promises as fs } from "node:fs";
@@ -102,6 +103,8 @@ const readFilePublicArticles = cache(async () => {
 });
 
 export const getPublishedArticle = cache(async (slug: string) => {
+  const edition = industryEditions.find(item => item.slug === slug);
+  if (edition) return edition;
   if (contentStore() instanceof FileContentStore) return (await readFilePublicArticles()).find((article) => article.slug === slug);
   const rows = await newsSql().query(
     `SELECT ${cardColumns}, content, status, product_id, application_scenario, topic_key, citations,
@@ -119,7 +122,10 @@ export const getPublishedArticles = cache(async (channel?: ContentChannel): Prom
     `SELECT ${cardColumns} FROM news_articles WHERE status = 'published' ${scope} ORDER BY published_at DESC NULLS LAST, slug ASC`,
     channel ? [legacyThirdPartyBlogFamilies] : [],
   );
-  return rows.map(toCard);
+  const cards = rows.map(toCard);
+  if (channel === "blog") return cards;
+  const seen = new Set(cards.map(item => item.slug));
+  return cards.concat(industryEditions.filter(item => !seen.has(item.slug))).sort((a,b) => (b.publishedAt || "").localeCompare(a.publishedAt || ""));
 });
 
 export const getPublishedNewsArticles = () => getPublishedArticles("news");
