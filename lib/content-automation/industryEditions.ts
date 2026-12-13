@@ -2,6 +2,66 @@ import type { ContentArticle } from "@/types/content-automation";
 
 export const industryEditions: ContentArticle[] = [
   {
+    "id": "7c1b9f45-1523-52ba-9dd0-4aa33dc94c37",
+    "slug": "compressed-air-continuous-drying-load",
+    "title": "How much of a compressor quote is paying for continuous drying?",
+    "summary": "Separate continuous drying from intermittent air demand before requesting a compressor quote. A small outlet that runs all shift can dominate daily air use.",
+    "body": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product.\n\nFood & Drink Technology examined compressed air use in food and beverage production on 6 December. Its article highlighted continuous drying as a task worth reviewing separately from other pneumatic functions. That distinction changes the first question we ask at COWIN MACHINE.\n\n## Which outlet uses more air during a shift?\n\nImagine one outlet drawing 0.5 cubic metres per minute for eight hours. It consumes 240 cubic metres. A second tool draws four times that rate but operates for just 45 minutes in total. On the same volume reference basis, the second tool consumes 90 cubic metres.\n\nThe two numbers describe volume over time. They do not tell the buyer what happens when both outlets run together. A shift total helps evaluate operating cost, while a record of simultaneous demand helps the engineer assess the peak supply requirement.\n\n## How should a buyer compare the alternatives?\n\nWhen requesting our industrial air compressors, provide a timed demand record for each task, the pressure needed at the point of use and the air quality requirements set by the process team. Ask the supplier to show expected input power at the relevant operating points.\n\nRequest a second calculation with the continuous drying load listed separately. If the process engineer is reviewing a dedicated drying system, compare the combined energy use and verified drying result for each option. An air volume saving by itself is insufficient to establish a financial return.\n\n[Compare industrial air compressors](/products/compressed-air-equipment)\n\nSource published on 6 December 2026.",
+    "channel": "news",
+    "productFamily": "compressed-air-equipment",
+    "productUrl": "/products/compressed-air-equipment",
+    "industry": "food and beverage production",
+    "scenario": "continuous air demand in drying",
+    "similarityKey": "compressed-air-continuous-drying-load",
+    "sources": [
+      {
+        "id": "ea2379bf5d2fc160",
+        "name": "Food & Drink Technology · Cutting the hidden energy costs of compressed air - Food and Drink Technology",
+        "url": "https://www.foodanddrinktechnology.com/news/72030/cutting-the-hidden-energy-costs-of-compressed-air/",
+        "publishedAt": "2026-12-06T12:00:00Z",
+        "sourceQuality": "authoritative-media",
+        "primaryFact": "Food & Drink Technology examined compressed air use in food and beverage production on 6 December. Its article highlighted continuous drying as a task worth reviewing separately from other pneumatic functions. That distinction changes the first question we ask at COWIN MACHINE."
+      }
+    ],
+    "internalLinks": [
+      "/products/compressed-air-equipment"
+    ],
+    "image": {
+      "src": "/editorial/compressed-air-continuous-drying-load.webp",
+      "alt": "Enclosed industrial air compressors with a receiver tank and overhead pipework",
+      "source": "cowin-machine-authorized",
+      "licenseStatus": "not-required"
+    },
+    "status": "published",
+    "createdAt": "2026-12-13T10:15:00+08:00",
+    "updatedAt": "2026-12-13T10:15:00+08:00",
+    "publishedAt": "2026-12-13T10:15:00+08:00",
+    "discoveryStatus": "crawl-status-unknown",
+    "qualityReport": {
+      "passed": true,
+      "checks": [
+        {
+          "name": "source",
+          "passed": true,
+          "detail": "https://www.foodanddrinktechnology.com/news/72030/cutting-the-hidden-energy-costs-of-compressed-air/"
+        },
+        {
+          "name": "illustration",
+          "passed": true,
+          "detail": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product."
+        },
+        {
+          "name": "archive",
+          "passed": true,
+          "detail": "Token Jaccard comparison against live news listing titles and excerpts."
+        }
+      ],
+      "titleSimilarity": 0.1,
+      "bodySimilarity": 0.0991,
+      "internalLinkCount": 1
+    }
+  },
+  {
     "id": "f29d14d6-9259-5c50-9f38-0b6035020f30",
     "slug": "exploration-drilling-air-compressor-brief",
     "title": "Exploration grants put drill compressor sizing on the agenda",
