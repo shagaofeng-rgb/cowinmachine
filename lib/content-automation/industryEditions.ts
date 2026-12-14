@@ -2,6 +2,66 @@ import type { ContentArticle } from "@/types/content-automation";
 
 export const industryEditions: ContentArticle[] = [
   {
+    "id": "2bd5c0d3-1f00-576a-a01d-4293b18758fd",
+    "slug": "generator-ups-rental-load-schedule",
+    "title": "Generator and UPS hire for the same site",
+    "summary": "A generator quotation needs the sustained site load. A UPS quotation needs the equipment that must stay on and the time it needs support.",
+    "body": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product.\n\nPower Progress reported that Aggreko introduced an uninterruptible power supply rental fleet for sites and businesses with critical loads. The launch raises a useful purchasing question for teams hiring more than one source of temporary power.\n\n## Which loads belong on both enquiries?\n\nPicture an event venue with a ticketing desk, refrigeration and a lighting contractor. A single figure for the whole venue conceals the difference between equipment that needs continuity and equipment that can wait for an agreed restart. The operator and electrical designer need to identify those groups first.\n\nMake a row for each group. Ask for its expected running demand, any significant starting demand and the interruption the operator can accept. A quantity in kilowatts describes power. A duration in minutes answers a different question about how long support is needed.\n\n## Compare the assumptions behind the rental prices\n\nWhen discussing COWIN MACHINE generator systems, include the daily operating hours and site restrictions that affect the choice between enclosed and open-frame equipment. Give the UPS bidder the agreed continuity list and ask for the stated support time at that load.\n\nOne quoted duration might cover only the ticketing desk while another includes several other circuits. Have the project electrical engineer reconcile both load lists and review compatibility before the order. A common drawing revision makes any difference in scope visible.\n\n[Compare generator systems](/products/generator-systems)\n\nSource published on 10 December 2026.",
+    "channel": "news",
+    "productFamily": "generator-systems",
+    "productUrl": "/products/generator-systems",
+    "industry": "temporary power",
+    "scenario": "coordinating generator and UPS quotations",
+    "similarityKey": "generator-ups-rental-load-schedule",
+    "sources": [
+      {
+        "id": "278be531635b2060",
+        "name": "Power Progress · Aggreko launches Uninterruptible Power Supply system",
+        "url": "https://www.powerprogress.com/news/aggreko-launches-uninterruptible-power-supply-system/8138911.article",
+        "publishedAt": "2026-12-10T12:00:00Z",
+        "sourceQuality": "authoritative-media",
+        "primaryFact": "Power Progress reported that Aggreko introduced an uninterruptible power supply rental fleet for sites and businesses with critical loads. The launch raises a useful purchasing question for teams hiring more than one source of temporary power."
+      }
+    ],
+    "internalLinks": [
+      "/products/generator-systems"
+    ],
+    "image": {
+      "src": "/editorial/generator-ups-rental-load-schedule.webp",
+      "alt": "Enclosed teal rental generator and a separate electrical cabinet in an equipment yard",
+      "source": "cowin-machine-authorized",
+      "licenseStatus": "not-required"
+    },
+    "status": "published",
+    "createdAt": "2026-12-14T15:46:51+08:00",
+    "updatedAt": "2026-12-14T15:46:51+08:00",
+    "publishedAt": "2026-12-14T15:46:51+08:00",
+    "discoveryStatus": "crawl-status-unknown",
+    "qualityReport": {
+      "passed": true,
+      "checks": [
+        {
+          "name": "source",
+          "passed": true,
+          "detail": "https://www.powerprogress.com/news/aggreko-launches-uninterruptible-power-supply-system/8138911.article"
+        },
+        {
+          "name": "illustration",
+          "passed": true,
+          "detail": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product."
+        },
+        {
+          "name": "archive",
+          "passed": true,
+          "detail": "Token Jaccard comparison against live news listing titles and excerpts."
+        }
+      ],
+      "titleSimilarity": 0.15,
+      "bodySimilarity": 0.0971,
+      "internalLinkCount": 1
+    }
+  },
+  {
     "id": "7c1b9f45-1523-52ba-9dd0-4aa33dc94c37",
     "slug": "compressed-air-continuous-drying-load",
     "title": "How much of a compressor quote is paying for continuous drying?",
