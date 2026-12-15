@@ -2,6 +2,66 @@ import type { ContentArticle } from "@/types/content-automation";
 
 export const industryEditions: ContentArticle[] = [
   {
+    "id": "5c88f266-1ca4-5513-82ff-f2c933f07907",
+    "slug": "mobile-light-tower-hire-overnight-closures",
+    "title": "How long should a mobile light tower hire last?",
+    "summary": "Separate the road closure, the hours of illumination and the rental period. A tower may be on hire well before the first lane closes.",
+    "body": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product.\n\nNZ Transport Agency Waka Kotahi’s Auckland bulletin lists overnight motorway closures for 13 to 18 December. It also addresses work delayed by weather. For contractors arranging temporary lighting, a change of night can have a larger effect on the invoice than an extra hour of operation.\n\n## When does the hire clock start?\n\nConsider an illustrative job with access from 10 pm to 5 am. A supplier drops off the tower at 4 pm and collects it at 9 am the next day. The traffic window is seven hours. The time between delivery and collection is seventeen hours.\n\nAsk which times trigger the rental charge and whether an overnight booking crosses a billing boundary. A rate quoted per shift and a rate quoted per calendar day can produce different totals for an identical delivery plan.\n\n## How would a postponed shift change the quote?\n\nWhen comparing COWIN MACHINE solar and mobile light towers, give the supplier the expected lighting hours for each night and the intervals available between shifts. Ask what energy supply and recovery assumptions support the proposed solar, hybrid or diesel configuration.\n\nPrice one weather postponement as a separate example. Include an extra day on site or a return journey, as appropriate. The project team should approve the lighting plan independently of the hire calculation. The bulletin identifies traffic arrangements and makes no equipment recommendation.\n\n[Compare solar and mobile light towers](/products/mobile-lighting-systems)\n\nSource published on 11 December 2026.",
+    "channel": "news",
+    "productFamily": "mobile-lighting-systems",
+    "productUrl": "/products/mobile-lighting-systems",
+    "industry": "road maintenance",
+    "scenario": "light tower hire during overnight closures",
+    "similarityKey": "mobile-light-tower-hire-overnight-closures",
+    "sources": [
+      {
+        "id": "451ab34fba7a4390",
+        "name": "NZ Transport Agency Waka Kotahi · Auckland overnight motorway closures 13–18 December 2026",
+        "url": "https://www.journeys.nzta.govt.nz/assets/traffic-bulletins/docs/20261213-auckland-overnight-motorway-closures.pdf",
+        "publishedAt": "2026-12-11T12:00:00Z",
+        "sourceQuality": "authoritative-media",
+        "primaryFact": "NZ Transport Agency Waka Kotahi’s Auckland bulletin lists overnight motorway closures for 13 to 18 December. It also addresses work delayed by weather. For contractors arranging temporary lighting, a change of night can have a larger effect on the invoice than an extra hour of operation."
+      }
+    ],
+    "internalLinks": [
+      "/products/mobile-lighting-systems"
+    ],
+    "image": {
+      "src": "/editorial/mobile-light-tower-hire-overnight-closures.webp",
+      "alt": "Towable mobile light tower illuminating an empty coned-off motorway lane at dusk",
+      "source": "cowin-machine-authorized",
+      "licenseStatus": "not-required"
+    },
+    "status": "published",
+    "createdAt": "2026-12-15T09:12:30+08:00",
+    "updatedAt": "2026-12-15T09:12:30+08:00",
+    "publishedAt": "2026-12-15T09:12:30+08:00",
+    "discoveryStatus": "crawl-status-unknown",
+    "qualityReport": {
+      "passed": true,
+      "checks": [
+        {
+          "name": "source",
+          "passed": true,
+          "detail": "https://www.journeys.nzta.govt.nz/assets/traffic-bulletins/docs/20261213-auckland-overnight-motorway-closures.pdf"
+        },
+        {
+          "name": "illustration",
+          "passed": true,
+          "detail": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product."
+        },
+        {
+          "name": "archive",
+          "passed": true,
+          "detail": "Token Jaccard comparison against live news listing titles and excerpts."
+        }
+      ],
+      "titleSimilarity": 0.1579,
+      "bodySimilarity": 0.1014,
+      "internalLinkCount": 1
+    }
+  },
+  {
     "id": "2bd5c0d3-1f00-576a-a01d-4293b18758fd",
     "slug": "generator-ups-rental-load-schedule",
     "title": "Generator and UPS hire for the same site",
