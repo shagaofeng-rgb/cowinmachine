@@ -2,6 +2,66 @@ import type { ContentArticle } from "@/types/content-automation";
 
 export const industryEditions: ContentArticle[] = [
   {
+    "id": "fde33963-ffd1-5007-b79c-461ddea30cc1",
+    "slug": "diamond-drilling-metres-core-bit-order",
+    "title": "How many core bits does a 5,500-metre drill plan need?",
+    "summary": "A planned metre total gives a buyer a starting point. Core size, ground conditions and bit life on comparable intervals determine the first order.",
+    "body": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product.\n\nFitzroy Minerals announced that its contractor began Phase 2 diamond drilling at Caballos in Chile on 4 December. The programme calls for five holes totalling about 5,500 metres. Those are planned metres, with the drilling still under way at the time of the announcement.\n\n## Which bit records should a buyer use?\n\nA purchasing team could divide the total by the average life of its last bit. The estimate would be hard to defend if most of the previous hole ran through competent rock and the next one crosses broken ground.\n\nWe would ask the contractor for bit records from comparable intervals. Keep the core size, metres drilled and reason for pulling each bit together. A bit taken out for a change in ground may still have useful life.\n\n## Separate the tooling before asking for prices\n\nIn an enquiry for drilling tools and consumables, identify the drilling method, core barrel system and connection for each item. A ring-shaped coring bit and a percussion button bit may appear in the same catalogue under very different applications.\n\nWhere the drilling history is thin, price a first delivery and ask how quickly the next batch could arrive. Use the wear recorded in the first holes to adjust the rest of the order.\n\n[Review drilling tools and consumables](/products/drilling-consumables)\n\nSource published on 15 December 2026.",
+    "channel": "news",
+    "productFamily": "drilling-consumables",
+    "productUrl": "/products/drilling-consumables",
+    "industry": "Mineral exploration",
+    "scenario": "Purchasing consumables for a drilling programme",
+    "similarityKey": "diamond-drilling-metres-core-bit-order",
+    "sources": [
+      {
+        "id": "796c1510122603f5",
+        "name": "Fitzroy Minerals via NewMediaWire · Fitzroy Minerals announces a 5,500-metre diamond drilling programme at Caballos",
+        "url": "https://www.newmediawire.com/news/fitzroy-minerals-commences-5-500-metre-phase-2-diamond-drilling-program-to-test-large-porphyry-targets-at-the-caballos-copper-project-chile-7091933",
+        "publishedAt": "2026-12-15T12:00:00Z",
+        "sourceQuality": "authoritative-media",
+        "primaryFact": "Fitzroy Minerals announced that its contractor began Phase 2 diamond drilling at Caballos in Chile on 4 December. The programme calls for five holes totalling about 5,500 metres. Those are planned metres, with the drilling still under way at the time of the announcement."
+      }
+    ],
+    "internalLinks": [
+      "/products/drilling-consumables"
+    ],
+    "image": {
+      "src": "/editorial/diamond-drilling-metres-core-bit-order.webp",
+      "alt": "Annular diamond core bit and two button bits laid side by side on a workshop bench",
+      "source": "cowin-machine-authorized",
+      "licenseStatus": "not-required"
+    },
+    "status": "published",
+    "createdAt": "2026-12-16T09:53:01+08:00",
+    "updatedAt": "2026-12-16T09:53:01+08:00",
+    "publishedAt": "2026-12-16T09:53:01+08:00",
+    "discoveryStatus": "crawl-status-unknown",
+    "qualityReport": {
+      "passed": true,
+      "checks": [
+        {
+          "name": "source",
+          "passed": true,
+          "detail": "https://www.newmediawire.com/news/fitzroy-minerals-commences-5-500-metre-phase-2-diamond-drilling-program-to-test-large-porphyry-targets-at-the-caballos-copper-project-chile-7091933"
+        },
+        {
+          "name": "illustration",
+          "passed": true,
+          "detail": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product."
+        },
+        {
+          "name": "archive",
+          "passed": true,
+          "detail": "Token Jaccard comparison against live news listing titles and excerpts."
+        }
+      ],
+      "titleSimilarity": 0.1053,
+      "bodySimilarity": 0.0833,
+      "internalLinkCount": 1
+    }
+  },
+  {
     "id": "5c88f266-1ca4-5513-82ff-f2c933f07907",
     "slug": "mobile-light-tower-hire-overnight-closures",
     "title": "How long should a mobile light tower hire last?",
