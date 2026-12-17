@@ -2,6 +2,66 @@ import type { ContentArticle } from "@/types/content-automation";
 
 export const industryEditions: ContentArticle[] = [
   {
+    "id": "ad8b5ff5-cdc2-5495-bfc5-685d78121b9f",
+    "slug": "drilling-rig-metres-completed-holes",
+    "title": "Which metres belong in a drilling cost comparison?",
+    "summary": "A drill programme can report more metres than its completed holes contain. Keep both totals when comparing tenders or reviewing a rig’s work record.",
+    "body": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product.\n\nVizsla Copper reported on 16 December that its first Copperview programme totalled 3,164 metres of drilling. Six completed holes accounted for 2,991 metres. Four abandoned holes accounted for the other 173 metres.\n\n## How the choice of metres changes the rate\n\nTake one hypothetical contract amount and divide it by all 3,164 metres. Now divide that same amount by the 2,991 metres in completed holes. The second rate is about 5.8% higher, although the contractor has not charged an extra dollar.\n\nThe first figure spreads the cost over all drilling. The second shows what each metre in a completed hole cost the programme. Neither figure explains why a particular hole was abandoned or how the contractor was paid.\n\n## How to compare rig records\n\nWhen comparing drilling rigs, ask for a log that shows the final depth of each hole, its completion status and the time on site. Keep the deepest single hole separate from the sum of all the holes drilled.\n\nA crew could drill thousands of metres without ever drilling a deep hole. To compare machines for a particular depth, start with the proposed hole. Specify its diameter, ground conditions and drilling method.\n\n[Compare drilling rigs](/products/drilling-equipment)\n\nSource published on 16 December 2026.",
+    "channel": "news",
+    "productFamily": "drilling-equipment",
+    "productUrl": "/products/drilling-equipment",
+    "industry": "Mineral exploration",
+    "scenario": "Comparing drilled metres with completed-hole metres",
+    "similarityKey": "drilling-rig-metres-completed-holes",
+    "sources": [
+      {
+        "id": "cd124600088d962d",
+        "name": "Vizsla Copper via Canada Newswire · Vizsla Copper reports on 2026 with largest exploration program to date and expansion of Alaska portfolio",
+        "url": "https://www.newswire.ca/news-releases/vizsla-copper-reports-on-2026-with-largest-exploration-program-to-date-and-expansion-of-alaska-portfolio-867421062.html",
+        "publishedAt": "2026-12-16",
+        "sourceQuality": "primary",
+        "primaryFact": "Vizsla Copper reported on 16 December that its first Copperview programme totalled 3,164 metres of drilling. Six completed holes accounted for 2,991 metres. Four abandoned holes accounted for the other 173 metres."
+      }
+    ],
+    "internalLinks": [
+      "/products/drilling-equipment"
+    ],
+    "image": {
+      "src": "/editorial/drilling-rig-metres-completed-holes.webp",
+      "alt": "A tracked drill rig at a forest clearing with drill rods arranged on racks",
+      "source": "cowin-machine-authorized",
+      "licenseStatus": "not-required"
+    },
+    "status": "published",
+    "createdAt": "2026-12-17T09:17:41+08:00",
+    "updatedAt": "2026-12-17T09:17:41+08:00",
+    "publishedAt": "2026-12-17T09:17:41+08:00",
+    "discoveryStatus": "crawl-status-unknown",
+    "qualityReport": {
+      "passed": true,
+      "checks": [
+        {
+          "name": "source",
+          "passed": true,
+          "detail": "https://www.newswire.ca/news-releases/vizsla-copper-reports-on-2026-with-largest-exploration-program-to-date-and-expansion-of-alaska-portfolio-867421062.html"
+        },
+        {
+          "name": "illustration",
+          "passed": true,
+          "detail": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product."
+        },
+        {
+          "name": "archive",
+          "passed": true,
+          "detail": "Token Jaccard comparison against live news listing titles and excerpts."
+        }
+      ],
+      "titleSimilarity": 0.0625,
+      "bodySimilarity": 0.1131,
+      "internalLinkCount": 1
+    }
+  },
+  {
     "id": "fde33963-ffd1-5007-b79c-461ddea30cc1",
     "slug": "diamond-drilling-metres-core-bit-order",
     "title": "How many core bits does a 5,500-metre drill plan need?",
