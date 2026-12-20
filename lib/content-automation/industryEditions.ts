@@ -2,6 +2,66 @@ import type { ContentArticle } from "@/types/content-automation";
 
 export const industryEditions: ContentArticle[] = [
   {
+    "id": "ceffb601-13ab-5470-9f0f-13c5844b827b",
+    "slug": "standby-generator-fuel-runtime-load",
+    "title": "How many hours will a standby generator run on one tank?",
+    "summary": "A runtime quote needs a fuel quantity and a load. A generator’s power rating alone cannot tell a buyer whether the set will cover an overnight interruption.",
+    "body": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product.\n\nPacific Power said on December 18 that it was monitoring a storm that could bring high winds and snow to parts of Oregon and northern California. The utility warned of possible outages over the weekend.\n\n## Which hours does the quotation cover?\n\nA rental manager gets a quote that says “ten hours per tank.” There is no load beside the figure. A second supplier gives separate hourly consumption values for several loads. Only the second quote gives the manager a starting point for estimating fuel use across a shift.\n\nSuppose a facility expects six hours at one load and two at another. Multiply the documented hourly consumption at each load by the hours in that period. The sum gives the estimated fuel use for that eight-hour schedule, subject to the conditions on the fuel sheet.\n\n## What the catalogue rating leaves open\n\nOur BF-150KVA Silent Diesel Generator System entry lists 120 kW and 150 kVA. Those are power ratings. To estimate runtime, request the fuel consumption table for the offered engine and the usable fuel quantity for the tank in the quote.\n\nThe buyer can compare the eight-hour fuel estimate with the usable quantity. The weather notice itself gives no outage duration for a particular building.\n\n[Compare generator systems](/products/generator-systems)\n\nSource published on 18 December 2026.",
+    "channel": "news",
+    "productFamily": "generator-systems",
+    "productUrl": "/products/generator-systems",
+    "industry": "Standby power",
+    "scenario": "Comparing generator runtime at different loads",
+    "similarityKey": "standby-generator-fuel-runtime-load",
+    "sources": [
+      {
+        "id": "dcc651a1ee702790",
+        "name": "Pacific Power · Pacific Power is prepared to respond to weather-related outages ahead of forecast storms",
+        "url": "https://www.pacificpower.net/about/newsroom/news-releases/southern-ore-northern-calif-forecast-storm.html",
+        "publishedAt": "2026-12-18",
+        "sourceQuality": "primary",
+        "primaryFact": "Pacific Power said on December 18 that it was monitoring a storm that could bring high winds and snow to parts of Oregon and northern California. The utility warned of possible outages over the weekend."
+      }
+    ],
+    "internalLinks": [
+      "/products/generator-systems"
+    ],
+    "image": {
+      "src": "/editorial/standby-generator-fuel-runtime-load.webp",
+      "alt": "An enclosed generator on a skid in a rental yard below snow-dusted hills",
+      "source": "cowin-machine-authorized",
+      "licenseStatus": "not-required"
+    },
+    "status": "published",
+    "createdAt": "2026-12-20T12:37:04+08:00",
+    "updatedAt": "2026-12-20T12:37:04+08:00",
+    "publishedAt": "2026-12-20T12:37:04+08:00",
+    "discoveryStatus": "crawl-status-unknown",
+    "qualityReport": {
+      "passed": true,
+      "checks": [
+        {
+          "name": "source",
+          "passed": true,
+          "detail": "https://www.pacificpower.net/about/newsroom/news-releases/southern-ore-northern-calif-forecast-storm.html"
+        },
+        {
+          "name": "illustration",
+          "passed": true,
+          "detail": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product."
+        },
+        {
+          "name": "archive",
+          "passed": true,
+          "detail": "Token Jaccard comparison against live news listing titles and excerpts."
+        }
+      ],
+      "titleSimilarity": 0.15,
+      "bodySimilarity": 0.1129,
+      "internalLinkCount": 1
+    }
+  },
+  {
     "id": "ad8b5ff5-cdc2-5495-bfc5-685d78121b9f",
     "slug": "drilling-rig-metres-completed-holes",
     "title": "Which metres belong in a drilling cost comparison?",
