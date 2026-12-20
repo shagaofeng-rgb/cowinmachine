@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getArticleChannel, getPublishedArticles } from "@/lib/content-automation/storage";
+import { getArticleChannel, getPublishedArticles } from "@/lib/content-automation/public-articles";
 import { blogPerPage, getPageCount, newsPerPage, productsPerPage } from "@/lib/pagination";
 import { isCanonicalProductRoute } from "@/lib/product-canonical";
 import { getProductDetailProfile } from "@/lib/product-detail-profiles";

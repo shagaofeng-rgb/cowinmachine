@@ -5,6 +5,7 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import { cache } from "react";
 import { getContentArticleChannel, isThirdPartyBlogFamily, legacyThirdPartyBlogFamilies } from "@/lib/content-automation/channel";
+import { expirePublishedArticles } from "./article-cache";
 import { newsSql } from "@/lib/content-automation/database";
 import type { ContentArticle, ContentAutomationState, ContentChannel, ContentImage, ContentQualityReport, ContentSource } from "@/types/content-automation";
 
@@ -71,16 +72,23 @@ export class NeonContentStore implements ContentStore {
 
   async write(state: ContentAutomationState) {
     const sql = newsSql();
-    for (const article of state.articles) {
-      const words = article.body.trim() ? article.body.trim().split(/\s+/).length : 0;
-      const channel = getArticleChannel(article);
-      const storedProductFamily = channel === "blog" ? "external-blog" : article.productFamily;
-      await sql.query(
-        `INSERT INTO news_articles (id,slug,status,title,summary,content,word_count,character_count,product_id,product_category,industry,application_scenario,topic_key,source_ids,citations,images,internal_links,seo_title,seo_description,canonical_url,similarity_score,quality_report,published_at,created_at,updated_at)
-         VALUES ($1::uuid,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15::jsonb,$16::jsonb,$17,$18,$19,$20,$21,$22::jsonb,$23,$24,$25)
-         ON CONFLICT (slug) DO UPDATE SET status=EXCLUDED.status,title=EXCLUDED.title,summary=EXCLUDED.summary,content=EXCLUDED.content,word_count=EXCLUDED.word_count,character_count=EXCLUDED.character_count,product_id=EXCLUDED.product_id,product_category=EXCLUDED.product_category,industry=EXCLUDED.industry,application_scenario=EXCLUDED.application_scenario,topic_key=EXCLUDED.topic_key,source_ids=EXCLUDED.source_ids,citations=EXCLUDED.citations,images=EXCLUDED.images,internal_links=EXCLUDED.internal_links,seo_title=EXCLUDED.seo_title,seo_description=EXCLUDED.seo_description,canonical_url=EXCLUDED.canonical_url,similarity_score=EXCLUDED.similarity_score,quality_report=EXCLUDED.quality_report,published_at=EXCLUDED.published_at,updated_at=EXCLUDED.updated_at`,
-        [article.id,article.slug,article.status,article.title,article.summary,article.body,words,article.body.length,article.productUrl,storedProductFamily,article.industry,article.scenario,article.similarityKey,article.sources.map((source) => source.id),JSON.stringify(article.sources),JSON.stringify(article.image ? [article.image] : []),article.internalLinks,article.title,article.summary,`https://cowinmachine.com/${channel}/${article.slug}`,article.qualityReport.bodySimilarity,JSON.stringify(article.qualityReport),article.publishedAt ?? null,article.createdAt,article.updatedAt],
-      );
+    let changed = false;
+    try {
+      for (const article of state.articles) {
+        const words = article.body.trim() ? article.body.trim().split(/\s+/).length : 0;
+        const channel = getArticleChannel(article);
+        const storedProductFamily = channel === "blog" ? "external-blog" : article.productFamily;
+        await sql.query(
+          `INSERT INTO news_articles (id,slug,status,title,summary,content,word_count,character_count,product_id,product_category,industry,application_scenario,topic_key,source_ids,citations,images,internal_links,seo_title,seo_description,canonical_url,similarity_score,quality_report,published_at,created_at,updated_at)
+           VALUES ($1::uuid,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15::jsonb,$16::jsonb,$17,$18,$19,$20,$21,$22::jsonb,$23,$24,$25)
+           ON CONFLICT (slug) DO UPDATE SET status=EXCLUDED.status,title=EXCLUDED.title,summary=EXCLUDED.summary,content=EXCLUDED.content,word_count=EXCLUDED.word_count,character_count=EXCLUDED.character_count,product_id=EXCLUDED.product_id,product_category=EXCLUDED.product_category,industry=EXCLUDED.industry,application_scenario=EXCLUDED.application_scenario,topic_key=EXCLUDED.topic_key,source_ids=EXCLUDED.source_ids,citations=EXCLUDED.citations,images=EXCLUDED.images,internal_links=EXCLUDED.internal_links,seo_title=EXCLUDED.seo_title,seo_description=EXCLUDED.seo_description,canonical_url=EXCLUDED.canonical_url,similarity_score=EXCLUDED.similarity_score,quality_report=EXCLUDED.quality_report,published_at=EXCLUDED.published_at,updated_at=EXCLUDED.updated_at`,
+          [article.id,article.slug,article.status,article.title,article.summary,article.body,words,article.body.length,article.productUrl,storedProductFamily,article.industry,article.scenario,article.similarityKey,article.sources.map((source) => source.id),JSON.stringify(article.sources),JSON.stringify(article.image ? [article.image] : []),article.internalLinks,article.title,article.summary,`https://cowinmachine.com/${channel}/${article.slug}`,article.qualityReport.bodySimilarity,JSON.stringify(article.qualityReport),article.publishedAt ?? null,article.createdAt,article.updatedAt],
+        );
+        changed = true;
+      }
+    } finally {
+      // An earlier upsert may have committed even if a later row failed.
+      if (changed) expirePublishedArticles();
     }
     for (const run of state.runs) {
       await sql.query("INSERT INTO news_runs (run_date,run_type,status,idempotency_key,started_at,finished_at) VALUES ($1,$2,$3,$4,$5,$6) ON CONFLICT (idempotency_key) DO NOTHING",[run.startedAt.slice(0,10),"content-automation",run.result,run.id,run.startedAt,run.startedAt]);

@@ -2,6 +2,7 @@ import "server-only";
 
 import { legacyThirdPartyBlogFamilies } from "@/lib/content-automation/channel";
 import { isNewsDatabaseConfigured, newsSql } from "@/lib/content-automation/database";
+import { expirePublishedArticles } from "./article-cache";
 import { siteConfig } from "@/lib/site";
 
 export type BlogReconciliationResult = {
@@ -34,6 +35,7 @@ export async function reconcileLegacyThirdPartyBlogArticles(): Promise<BlogRecon
     [siteConfig.siteUrl, [...legacyThirdPartyBlogFamilies]],
   );
 
+  if (needsMigration.length) expirePublishedArticles();
   return {
     eligible: existing.length,
     migrated: needsMigration.length,

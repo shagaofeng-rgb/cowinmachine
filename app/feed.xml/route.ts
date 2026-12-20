@@ -1,4 +1,4 @@
-import { getPublishedNewsArticles } from "@/lib/content-automation/storage";
+import { getPublishedNewsArticles } from "@/lib/content-automation/public-articles";
 import { siteConfig } from "@/lib/site";
 
 export const dynamic = "force-dynamic";

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ContentArticlePage } from "@/components/content-automation/ContentArticlePage";
-import { getArticleChannel, getPublishedArticle, getPublishedBlogArticles } from "@/lib/content-automation/storage";
+import { getArticleChannel, getPublishedArticle, getPublishedBlogArticles } from "@/lib/content-automation/public-articles";
 
 export const dynamic = "force-dynamic";
 
