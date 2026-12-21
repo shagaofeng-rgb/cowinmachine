@@ -2,6 +2,66 @@ import type { ContentArticle } from "@/types/content-automation";
 
 export const industryEditions: ContentArticle[] = [
   {
+    "id": "a86d6d9c-f375-5cdd-b49c-ed5918ab8383",
+    "slug": "drill-rig-depth-versus-mineralised-strike",
+    "title": "Drill rig selection when a report gives strike length",
+    "summary": "Strike length describes how far a feature extends along its trend. A rig supplier needs the length and diameter of each planned hole.",
+    "body": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product.\n\nIn a release dated 18 December, Founders Metals said drilling at Antino Northeast had extended the known strike length of mineralisation from about 1,200 metres to 1,900 metres.\n\n## What the map leaves out\n\nA line between the outermost points on a plan can cross several drill pads. It tells the site team something about the ground to cover when moving equipment. It leaves the length of each hole open.\n\nConsider two programmes covering the same line on a map. One calls for a series of shallow holes. The other adds several deeper holes at an angle. The longest planned hole can change the equipment enquiry even though the mapped distance stays the same.\n\n## Which figure belongs on the rig request\n\nOur catalogue of drilling rigs lists hole diameter and drilling depth separately. It also includes machines for different drilling methods. For a first review, identify the method and sample needed before comparing catalogue depths.\n\nAttach the collar schedule with planned inclination and length along each hole. The Antino announcement describes exploration results. We are using the map distance only to explain the units on a drilling enquiry.\n\n[Compare drilling rigs](/products/drilling-equipment)\n\nSource published on 18 December 2026.",
+    "channel": "news",
+    "productFamily": "drilling-equipment",
+    "productUrl": "/products/drilling-equipment",
+    "industry": "Mineral exploration",
+    "scenario": "Distinguishing drill depth and strike length",
+    "similarityKey": "drill-rig-depth-versus-mineralised-strike",
+    "sources": [
+      {
+        "id": "33b2a8fb5245f011",
+        "name": "Founders Metals via Newsfile · Founders Metals Intersects 31.0 m of 5.16 g/t Gold and 31.0 m of 4.06 g/t Gold at West Zone; Extends Antino Northeast Mineralization to 1.9 km",
+        "url": "https://www.miningstockeducation.com/2026/12/founders-metals-intersects-31-0-m-of-5-16-g-t-gold-and-31-0-m-of-4-06-g-t-gold-at-west-zone-extends-antino-northeast-mineralization-to-1-9-km/",
+        "publishedAt": "2026-12-18",
+        "sourceQuality": "primary",
+        "primaryFact": "In a release dated 18 December, Founders Metals said drilling at Antino Northeast had extended the known strike length of mineralisation from about 1,200 metres to 1,900 metres."
+      }
+    ],
+    "internalLinks": [
+      "/products/drilling-equipment"
+    ],
+    "image": {
+      "src": "/editorial/drill-rig-depth-versus-mineralised-strike.webp",
+      "alt": "A tracked surface drill on a gravel pad with survey markers extending along a distant ridge",
+      "source": "cowin-machine-authorized",
+      "licenseStatus": "not-required"
+    },
+    "status": "published",
+    "createdAt": "2026-12-21T09:27:26+08:00",
+    "updatedAt": "2026-12-21T09:27:26+08:00",
+    "publishedAt": "2026-12-21T09:27:26+08:00",
+    "discoveryStatus": "crawl-status-unknown",
+    "qualityReport": {
+      "passed": true,
+      "checks": [
+        {
+          "name": "source",
+          "passed": true,
+          "detail": "https://www.miningstockeducation.com/2026/12/founders-metals-intersects-31-0-m-of-5-16-g-t-gold-and-31-0-m-of-4-06-g-t-gold-at-west-zone-extends-antino-northeast-mineralization-to-1-9-km/"
+        },
+        {
+          "name": "illustration",
+          "passed": true,
+          "detail": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product."
+        },
+        {
+          "name": "archive",
+          "passed": true,
+          "detail": "Token Jaccard comparison against live news listing titles and excerpts."
+        }
+      ],
+      "titleSimilarity": 0.1053,
+      "bodySimilarity": 0.0934,
+      "internalLinkCount": 1
+    }
+  },
+  {
     "id": "ceffb601-13ab-5470-9f0f-13c5844b827b",
     "slug": "standby-generator-fuel-runtime-load",
     "title": "How many hours will a standby generator run on one tank?",
