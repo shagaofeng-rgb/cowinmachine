@@ -2,6 +2,66 @@ import type { ContentArticle } from "@/types/content-automation";
 
 export const industryEditions: ContentArticle[] = [
   {
+    "id": "fd3236e7-970f-5569-92be-b762b5c60675",
+    "slug": "high-pressure-grinding-rolls-air-compressor",
+    "title": "Do high-pressure grinding rolls need high-pressure air?",
+    "summary": "Read the air requirement at the connection point. In a grinding circuit, the term high pressure describes what the rolls do to the rock.",
+    "body": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product.\n\nMetso announced on 21 December that it would supply processing equipment for Primary Gold’s Mt Bundy project in Australia. The scope includes crushing, screening and high pressure grinding. Equipment deliveries are scheduled for 2027.\n\n## Two drawings for two questions\n\nA process diagram shows where rock goes after screening. A utilities schedule tells a buyer which items, if any, need compressed air. A purchasing team working only from the process title has little basis for choosing a compressor.\n\nFor each air connection, ask the package supplier for the required inlet pressure and air demand. Mark which uses are continuous and which occur briefly during a cycle.\n\n## Reading the rating on a shortlist\n\nOur catalogue of air compressors lists the ZD10LG-8 electric screw compressor at a working pressure of 0.8 MPa. A pressure entry alone leaves open the flow available at the required delivery point.\n\nWe would compare the schedule with the supplier’s performance data and allow for the distribution system before proposing a unit. The Mt Bundy release identifies no requirement for that model.\n\n[Compare air compressors](/products/compressed-air-equipment)\n\nSource published on 21 December 2026.",
+    "channel": "news",
+    "productFamily": "compressed-air-equipment",
+    "productUrl": "/products/compressed-air-equipment",
+    "industry": "Mineral processing",
+    "scenario": "Checking compressed air requirements separately from grinding pressure",
+    "similarityKey": "high-pressure-grinding-rolls-air-compressor",
+    "sources": [
+      {
+        "id": "c289eeec7aaeaadb",
+        "name": "Metso · Metso to supply key processing equipment for Primary Gold’s Mt Bundy Gold Project in Australia",
+        "url": "https://www.metso.com/corporate/media/news/2026/12/metso-to-supply-key-processing-equipment-for-primary-golds-mt-bundy-gold-project-in-australia/",
+        "publishedAt": "2026-12-21",
+        "sourceQuality": "primary",
+        "primaryFact": "Metso announced on 21 December that it would supply processing equipment for Primary Gold’s Mt Bundy project in Australia. The scope includes crushing, screening and high pressure grinding. Equipment deliveries are scheduled for 2027."
+      }
+    ],
+    "internalLinks": [
+      "/products/compressed-air-equipment"
+    ],
+    "image": {
+      "src": "/editorial/high-pressure-grinding-rolls-air-compressor.webp",
+      "alt": "An enclosed screw compressor, air receiver and distribution pipes in a plant compressor room",
+      "source": "cowin-machine-authorized",
+      "licenseStatus": "not-required"
+    },
+    "status": "published",
+    "createdAt": "2026-12-22T09:16:35+08:00",
+    "updatedAt": "2026-12-22T09:16:35+08:00",
+    "publishedAt": "2026-12-22T09:16:35+08:00",
+    "discoveryStatus": "crawl-status-unknown",
+    "qualityReport": {
+      "passed": true,
+      "checks": [
+        {
+          "name": "source",
+          "passed": true,
+          "detail": "https://www.metso.com/corporate/media/news/2026/12/metso-to-supply-key-processing-equipment-for-primary-golds-mt-bundy-gold-project-in-australia/"
+        },
+        {
+          "name": "illustration",
+          "passed": true,
+          "detail": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product."
+        },
+        {
+          "name": "archive",
+          "passed": true,
+          "detail": "Token Jaccard comparison against live news listing titles and excerpts."
+        }
+      ],
+      "titleSimilarity": 0.0556,
+      "bodySimilarity": 0.092,
+      "internalLinkCount": 1
+    }
+  },
+  {
     "id": "a86d6d9c-f375-5cdd-b49c-ed5918ab8383",
     "slug": "drill-rig-depth-versus-mineralised-strike",
     "title": "Drill rig selection when a report gives strike length",
