@@ -2,6 +2,66 @@ import type { ContentArticle } from "@/types/content-automation";
 
 export const industryEditions: ContentArticle[] = [
   {
+    "id": "a521038d-4cd3-5079-b448-60fc5a86cb40",
+    "slug": "mobile-light-tower-work-area-shadow-plan",
+    "title": "Where will a mobile light tower cast a shadow?",
+    "summary": "Place the largest parked vehicle on the lighting plan. Its shadow can cover the point where a crew needs to read a label or inspect a joint.",
+    "body": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product.\n\nOn 23 December, Network Rail described track upgrades and bridge repairs on the route into London Waterloo. It announced service changes from 24 December 2026 to 3 January 2027.\n\n## The view changes when the truck arrives\n\nConsider a maintenance yard serving a rail project. An empty yard gives a clear line from the light tower to a workbench. A truck arriving with pallets parks between the two.\n\nA second lamp aimed from the same mast may still leave the bench in shadow. For the supplier, the height and position of the obstruction can matter as much as the size of the yard.\n\n## Ask for two drawings\n\nOur UST600L solar mobile light tower listing describes four 100 W lights on a five-section, 7 m mast. Those specifications identify the configuration. The light reaching the bench also depends on the beam pattern, aiming angles and the position of the truck.\n\nSend the lighting designer an empty-yard plan and a loading plan with the truck in place. Ask for predicted illuminance at the working surface in each layout and arrange for the site team to verify the result against its approved requirements.\n\n[Compare mobile lighting towers](/products/mobile-lighting-systems)\n\nSource published on 23 December 2026.",
+    "channel": "news",
+    "productFamily": "mobile-lighting-systems",
+    "productUrl": "/products/mobile-lighting-systems",
+    "industry": "Rail maintenance",
+    "scenario": "Lighting a work yard with parked vehicles",
+    "similarityKey": "mobile-light-tower-work-area-shadow-plan",
+    "sources": [
+      {
+        "id": "ecd040822efc50b4",
+        "name": "Network Rail · Tomorrow: Customers encouraged to check before they travel as improvements take place on most critical section of South Western network",
+        "url": "https://www.networkrailmediacentre.co.uk/news/tomorrow-customers-encouraged-to-check-before-they-travel-as-improvements-take-place-on-most-critical-section-of-south-western-network",
+        "publishedAt": "2026-12-23",
+        "sourceQuality": "primary",
+        "primaryFact": "On 23 December, Network Rail described track upgrades and bridge repairs on the route into London Waterloo. It announced service changes from 24 December 2026 to 3 January 2027."
+      }
+    ],
+    "internalLinks": [
+      "/products/mobile-lighting-systems"
+    ],
+    "image": {
+      "src": "/editorial/mobile-light-tower-work-area-shadow-plan.webp",
+      "alt": "A portable lighting tower illuminating a work yard beside a railway",
+      "source": "cowin-machine-authorized",
+      "licenseStatus": "not-required"
+    },
+    "status": "published",
+    "createdAt": "2026-12-26T09:14:25+08:00",
+    "updatedAt": "2026-12-26T09:14:25+08:00",
+    "publishedAt": "2026-12-26T09:14:25+08:00",
+    "discoveryStatus": "crawl-status-unknown",
+    "qualityReport": {
+      "passed": true,
+      "checks": [
+        {
+          "name": "source",
+          "passed": true,
+          "detail": "https://www.networkrailmediacentre.co.uk/news/tomorrow-customers-encouraged-to-check-before-they-travel-as-improvements-take-place-on-most-critical-section-of-south-western-network"
+        },
+        {
+          "name": "illustration",
+          "passed": true,
+          "detail": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product."
+        },
+        {
+          "name": "archive",
+          "passed": true,
+          "detail": "Token Jaccard comparison against live news listing titles and excerpts."
+        }
+      ],
+      "titleSimilarity": 0.3077,
+      "bodySimilarity": 0.0516,
+      "internalLinkCount": 1
+    }
+  },
+  {
     "id": "fd3236e7-970f-5569-92be-b762b5c60675",
     "slug": "high-pressure-grinding-rolls-air-compressor",
     "title": "Do high-pressure grinding rolls need high-pressure air?",
