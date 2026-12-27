@@ -58,7 +58,11 @@ export function ContentIndex({
 
           {featured && (
             <article className="cw-news-feature">
-              <EditorialMedia image={featured.image} channel={sectionPath} sizes="(max-width: 760px) 92vw, 580px" eager />
+              {featured.slug === "mobile-light-tower-night-work-hours" ? (
+                <Link href={articleHref(featured.slug)} className="cw-feature-image-link" aria-label={featured.title}>
+                  <EditorialMedia image={featured.image} channel={sectionPath} sizes="(max-width: 760px) 92vw, 580px" eager />
+                </Link>
+              ) : <EditorialMedia image={featured.image} channel={sectionPath} sizes="(max-width: 760px) 92vw, 580px" eager />}
               <div className="cw-news-feature-copy">
                 <p className="cw-kicker">{activeIndustry ? "Latest in this industry" : "Latest update"}</p>
                 <ArticleMeta article={featured} />

@@ -5,7 +5,7 @@ import { ArticleStructuredData } from "@/components/content-automation/ArticleSt
 import { EditorialDate, EditorialMedia } from "@/components/content-automation/EditorialMedia";
 import { InteriorBreadcrumbs } from "@/components/interior/Interior";
 import { normalizeInquiryProductUrl } from "@/lib/inquiry-context";
-import { whatsappHref } from "@/lib/site";
+import { siteConfig, whatsappHref } from "@/lib/site";
 import type { ContentArticle } from "@/types/content-automation";
 import type { PublishedArticleCard } from "@/lib/content-automation/storage";
 
@@ -84,6 +84,7 @@ export function ContentArticlePage({ article, relatedArticles = [], sectionName,
               <h1>{article.title}</h1>
               {article.summary && <p>{article.summary}</p>}
               <div className="cw-editorial-meta cw-article-dates">
+                {article.slug === "mobile-light-tower-night-work-hours" && <span>By {siteConfig.brandName}</span>}
                 {article.publishedAt && <span>Published <EditorialDate value={article.publishedAt} long /></span>}
                 {article.updatedAt && article.updatedAt.slice(0, 10) !== article.publishedAt?.slice(0, 10) && <span>Updated <EditorialDate value={article.updatedAt} long /></span>}
                 <span>{readingMinutes} min read</span>
