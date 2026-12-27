@@ -66,7 +66,7 @@ export function ContentArticlePage({ article, relatedArticles = [], sectionName,
   const readingMinutes = Math.max(1, Math.ceil(article.body.trim().split(/\s+/).filter(Boolean).length / 220));
   const normalizedProductUrl = normalizeInquiryProductUrl(article.productUrl);
   const productPath = normalizedProductUrl ? new URL(normalizedProductUrl).pathname : "/products";
-  const quoteHref = productPath !== "/products" ? `/request-a-quote?productUrl=${encodeURIComponent(productPath)}` : "/request-a-quote";
+  const quoteHref = article.slug === "mobile-light-tower-night-work-hours" ? "/request-a-quote?product=UST600L+Solar+Mobile+Light+Tower&productUrl=%2Fproducts%2Fmobile-lighting-systems%2Ftower-ust600l-090&category=mobile-lighting-systems&productModel=UST600L" : productPath !== "/products" ? `/request-a-quote?productUrl=${encodeURIComponent(productPath)}` : "/request-a-quote";
   const sources = article.sources.flatMap((source) => {
     const href = safeArticleLink(source.url);
     return href ? [{ ...source, href }] : [];
@@ -107,7 +107,7 @@ export function ContentArticlePage({ article, relatedArticles = [], sectionName,
             <section className="cw-article-cta">
               <h2>Discuss your equipment requirements</h2>
               <div>
-                <Link className="cw-btn cw-btn-primary" href={quoteHref}>Request a quote <ArrowRight size={17} aria-hidden="true" /></Link>
+                <Link className="cw-btn cw-btn-primary" href={quoteHref}>{article.slug === "mobile-light-tower-night-work-hours" ? "Request a UST600L quote" : "Request a quote"} <ArrowRight size={17} aria-hidden="true" /></Link>
                 <Link className="cw-btn cw-btn-outline" href={productPath}>{productPath === "/products" ? "Browse equipment" : "View related equipment"}</Link>
                 <a className="cw-link" href={whatsappHref}>WhatsApp</a>
               </div>
