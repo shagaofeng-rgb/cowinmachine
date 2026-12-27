@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { QuoteLink } from "./QuoteLink";
 import { productNavigation } from "@/lib/navigation";
 
 export function ProductsMegaDrawer({ open, onClose, dialogRef }: { open: boolean; onClose: () => void; dialogRef: React.RefObject<HTMLDivElement | null> }) {
@@ -17,7 +18,7 @@ export function ProductsMegaDrawer({ open, onClose, dialogRef }: { open: boolean
             <span className="products-mega-number">{product.number}</span><h3>{product.label}</h3><p>{product.description}</p><span className="products-mega-arrow" aria-hidden="true">Explore category →</span>
           </Link></li>)}</ul>
         </section>
-        <div className="products-mega-help">Need help choosing equipment for your application? <Link href="/request-a-quote" onClick={onClose}>Talk to an Engineer <span aria-hidden="true">→</span></Link></div>
+        <div className="products-mega-help">Need help choosing equipment for your application? <QuoteLink onClick={onClose}>Talk to an Engineer <span aria-hidden="true">→</span></QuoteLink></div>
       </div>
     </div>;
 }

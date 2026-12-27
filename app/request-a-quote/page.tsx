@@ -41,7 +41,7 @@ export default async function QuotePage({ searchParams }: QuotePageProps) {
               <Link className="cw-link" href="/products">Choose different equipment</Link>
             </div>
           </div>}
-          <InquiryForm productModel={productModel} productUrl={productUrl} fixedCategory={product && category ? category : undefined} defaults={{
+          <InquiryForm key={JSON.stringify([productUrl, category?.slug, requestType])} productModel={productModel} productUrl={productUrl} fixedCategory={product && category ? category : undefined} defaults={{
             category: category?.slug ?? "",
             country: value("country", 100),
             application: value("application"),

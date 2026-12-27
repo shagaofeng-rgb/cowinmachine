@@ -4,6 +4,7 @@ import { PaperPlaneTilt } from "@phosphor-icons/react/ssr";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useId, useRef, useState, useSyncExternalStore } from "react";
 import { useForm } from "react-hook-form";
+import { productCategories } from "@/lib/product-categories";
 import { z } from "zod";
 import { getAnalyticsRequestHeaders, trackAnalyticsEvent } from "@/components/analytics/AnalyticsTracker";
 
@@ -22,15 +23,6 @@ const schema = z.object({
   quantity: z.string().trim().max(100).optional(),
   whatsapp: z.string().trim().max(100).optional(),
 });
-
-const categories = [
-  ["compressed-air-equipment", "Air Compressors"],
-  ["generator-systems", "Generator Systems"],
-  ["drilling-equipment", "Drilling Rigs"],
-  ["drilling-consumables", "Drilling Tools & Consumables"],
-  ["mobile-lighting-systems", "Solar & Mobile Light Towers"],
-  ["magnetic-separators", "Magnetic Separators"],
-];
 
 type FormData = z.infer<typeof schema>;
 type VisibleInput = "name" | "company" | "country" | "email" | "application" | "material" | "quantity" | "whatsapp";
@@ -58,12 +50,14 @@ export function InquiryForm({ productModel, productUrl, fixedCategory, compact =
     try {
       const body = JSON.stringify(data);
       if (retry.current?.body !== body) retry.current = { body, id: crypto.randomUUID() };
+      const controller = new AbortController();
+      const timeout = window.setTimeout(() => controller.abort(), 20000);
       const response = await fetch("/api/inquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json", ...getAnalyticsRequestHeaders() },
         body: JSON.stringify({ ...data, submissionId: retry.current.id }),
-        signal: AbortSignal.timeout(15000),
-      });
+        signal: controller.signal,
+      }).finally(() => window.clearTimeout(timeout));
       const result = await response.json() as { ok?: boolean; message?: string; replayed?: boolean };
       if (!response.ok || result.ok !== true) throw new Error(result.message ?? "We could not submit your request. Please try again.");
       if (!result.replayed) trackAnalyticsEvent("inquiry_submitted", { category: data.category });
@@ -134,7 +128,7 @@ export function InquiryForm({ productModel, productUrl, fixedCategory, compact =
               <input type="hidden" {...register("category")} />
             </> : <select id={fieldId("category")} required {...register("category")} {...errorProps("category")}>
               <option value="">Select a category</option>
-              {categories.map(([slug, label]) => <option value={slug} key={slug}>{label}</option>)}
+              {productCategories.map(({ slug, name }) => <option value={slug} key={slug}>{name}</option>)}
             </select>}
             {errorText("category")}
           </div>

@@ -96,7 +96,7 @@ export function ContentIndex({
                     <ArticleMeta article={article} />
                     <h3><Link href={articleHref(article.slug)}>{article.title}</Link></h3>
                     <p>{article.summary}</p>
-                    <Link className="cw-link" href={articleHref(article.slug)} aria-label={`Read ${article.title}`}>{isBlog ? "Read guide" : "Read update"} <ArrowRight size={16} aria-hidden="true" /></Link>
+                    <Link className="cw-link" href={articleHref(article.slug)} aria-label={`${isBlog ? "Read guide" : "Read update"}: ${article.title}`}>{isBlog ? "Read guide" : "Read update"} <ArrowRight size={16} aria-hidden="true" /></Link>
                   </div>
                 </article>
               ))}

@@ -197,7 +197,7 @@ export const industryEditions: ContentArticle[] = [
       {
         "id": "33b2a8fb5245f011",
         "name": "Founders Metals via Newsfile · Founders Metals Intersects 31.0 m of 5.16 g/t Gold and 31.0 m of 4.06 g/t Gold at West Zone; Extends Antino Northeast Mineralization to 1.9 km",
-        "url": "https://www.miningstockeducation.com/2026/12/founders-metals-intersects-31-0-m-of-5-16-g-t-gold-and-31-0-m-of-4-06-g-t-gold-at-west-zone-extends-antino-northeast-mineralization-to-1-9-km/",
+        "url": "https://www.miningstockeducation.com/news/founders-metals-intersects-31-0-m-7431986077561587",
         "publishedAt": "2026-12-18",
         "sourceQuality": "primary",
         "primaryFact": "In a release dated 18 December, Founders Metals said drilling at Antino Northeast had extended the known strike length of mineralisation from about 1,200 metres to 1,900 metres."
@@ -223,7 +223,7 @@ export const industryEditions: ContentArticle[] = [
         {
           "name": "source",
           "passed": true,
-          "detail": "https://www.miningstockeducation.com/2026/12/founders-metals-intersects-31-0-m-of-5-16-g-t-gold-and-31-0-m-of-4-06-g-t-gold-at-west-zone-extends-antino-northeast-mineralization-to-1-9-km/"
+          "detail": "https://www.miningstockeducation.com/news/founders-metals-intersects-31-0-m-7431986077561587"
         },
         {
           "name": "illustration",
@@ -316,8 +316,8 @@ export const industryEditions: ContentArticle[] = [
     "sources": [
       {
         "id": "cd124600088d962d",
-        "name": "Vizsla Copper via Canada Newswire · Vizsla Copper reports on 2026 with largest exploration program to date and expansion of Alaska portfolio",
-        "url": "https://www.newswire.ca/news-releases/vizsla-copper-reports-on-2026-with-largest-exploration-program-to-date-and-expansion-of-alaska-portfolio-867421062.html",
+        "name": "Vizsla Copper · Vizsla Copper reports on 2026 with largest exploration program to date and expansion of Alaska portfolio",
+        "url": "https://vizslacopper.com/2026/vizsla-copper-reports-on-2026-with-largest-exploration-program-to-date-and-expansion-of-alaska-portfolio/",
         "publishedAt": "2026-12-16",
         "sourceQuality": "primary",
         "primaryFact": "Vizsla Copper reported on 16 December that its first Copperview programme totalled 3,164 metres of drilling. Six completed holes accounted for 2,991 metres. Four abandoned holes accounted for the other 173 metres."
@@ -343,7 +343,7 @@ export const industryEditions: ContentArticle[] = [
         {
           "name": "source",
           "passed": true,
-          "detail": "https://www.newswire.ca/news-releases/vizsla-copper-reports-on-2026-with-largest-exploration-program-to-date-and-expansion-of-alaska-portfolio-867421062.html"
+          "detail": "https://vizslacopper.com/2026/vizsla-copper-reports-on-2026-with-largest-exploration-program-to-date-and-expansion-of-alaska-portfolio/"
         },
         {
           "name": "illustration",

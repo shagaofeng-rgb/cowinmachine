@@ -51,11 +51,7 @@ async function ProductsReport({ range }: { range: AdminDateRange }) {
 }
 
 async function EditorialReport({ range }: { range: AdminDateRange }) {
-  const [articles, traffic] = await Promise.all([getPublishedArticles(), getEditorialTraffic(range)]);
-  const inRange = articles.filter((article) => {
-    const published = Date.parse(article.publishedAt ?? "");
-    return published >= Date.parse(range.start) && published < Date.parse(range.end);
-  });
+  const [inRange, traffic] = await Promise.all([getPublishedArticles(undefined, range), getEditorialTraffic(range)]);
   const newsCount = inRange.filter((article) => getArticleChannel(article) === "news").length;
   return <>
     <section className="admin-metric-grid" aria-label="内容指标">

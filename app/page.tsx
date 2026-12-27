@@ -6,9 +6,7 @@ import { homeProductFamilies } from "@/lib/home-product-families";
 import { productCategories, products } from "@/lib/products";
 import { pageMetadata } from "@/lib/seo";
 import { siteConfig, whatsappHref } from "@/lib/site";
-import heroMobile from "@/public/images/generated/home-technical-selection-hero-mobile.avif";
-import heroMedium from "@/public/images/generated/home-technical-selection-hero-medium.avif";
-import heroWide from "@/public/images/generated/home-technical-selection-hero-wide.avif";
+
 
 const homeMetadata = pageMetadata(
   siteConfig.defaultTitle,
@@ -44,8 +42,8 @@ export default function HomePage() {
   return <>
     <section className="home-selection-hero">
       <picture>
-        <source media="(max-width: 560px)" type="image/avif" srcSet={heroMobile.src} />
-        <source type="image/avif" srcSet={`${heroMedium.src} ${heroMedium.width}w, ${heroWide.src} ${heroWide.width}w`} sizes="100vw" />
+        <source media="(max-width: 560px)" type="image/avif" srcSet="/images/generated/home-technical-selection-hero-mobile.avif" />
+        <source type="image/avif" srcSet="/images/generated/home-technical-selection-hero-medium.avif 960w, /images/generated/home-technical-selection-hero-wide.avif 1672w" sizes="100vw" />
         <img {...heroFallback} alt={heroAlt} />
       </picture>
       <div className="home-selection-hero-inner content-wrap">

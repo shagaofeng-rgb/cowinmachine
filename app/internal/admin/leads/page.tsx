@@ -23,7 +23,7 @@ export default async function LeadsPage({ searchParams }: Props) {
   const filters = { status: typeof values.status === "string" ? values.status : undefined, country: typeof values.country === "string" ? values.country : undefined, source: typeof values.source === "string" ? values.source : undefined };
   const leads = await listLeads(range, page, pageSize, filters.status, filters);
   return <AdminShell active="/internal/admin/leads" range={range}>
-    <header className="admin-topbar"><div><p className="eyebrow">销售运营</p><h1>询盘与 RFQ</h1><p>按提交时间、状态和客户归属查看询盘；每页固定数量，避免长列表堆积。</p></div></header>
+    <header className="admin-topbar"><div><p className="eyebrow">销售运营</p><h1>询盘与 RFQ</h1><p>来源未记录可能是访客拒绝统计或会话缺失。产品来源独立保留。</p></div></header>
     <AdminDateFilters range={range} pathname="/internal/admin/leads" preserve={{ ...filters, pageSize: String(pageSize) }} />
     <section className="admin-metric-grid"><AdminMetricCard label="询盘总数" value={leads.total} detail={range.label} /><AdminMetricCard label="当前页" value={leads.page} detail={`共 ${leads.pageCount} 页`} /><AdminMetricCard label="产品已填" value={leads.rows.filter((item) => Boolean(item.productModel)).length} detail="当前页记录" /><AdminMetricCard label="已归属客户" value={leads.rows.filter((item) => Boolean(item.customerId)).length} detail="当前页记录" /></section>
     <section className="admin-panel"><div className="admin-panel-heading"><div><p className="eyebrow">筛选</p><h2>询盘队列</h2></div></div>

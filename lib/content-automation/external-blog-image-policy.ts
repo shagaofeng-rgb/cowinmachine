@@ -12,7 +12,7 @@ export type ExternalBlogImageMimeType = keyof typeof IMAGE_EXTENSIONS;
 
 export function normalizeExternalBlogImageMimeType(value: string | null) {
   const normalized = value?.split(";", 1)[0]?.trim().toLowerCase() ?? "";
-  return normalized in IMAGE_EXTENSIONS ? normalized as ExternalBlogImageMimeType : undefined;
+  return Object.hasOwn(IMAGE_EXTENSIONS, normalized) ? normalized as ExternalBlogImageMimeType : undefined;
 }
 
 export function externalBlogImageExtension(mimeType: ExternalBlogImageMimeType) {
@@ -35,7 +35,7 @@ export function validateExternalBlogImageUrl(value: string) {
     const hostname = url.hostname.toLowerCase().replace(/\.$/, "");
     if (url.protocol !== "https:" || url.username || url.password) return undefined;
     if (!hostname || hostname === "localhost" || hostname.endsWith(".localhost") || hostname.endsWith(".local") || hostname.endsWith(".internal")) return undefined;
-    if (isPrivateAddress(hostname)) return undefined;
+    if (url.port || hostname.startsWith("[") || !hostname.includes(".") || /^(0|169\.254|100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7]))\./.test(hostname) || isPrivateAddress(hostname)) return undefined;
     return url;
   } catch {
     return undefined;

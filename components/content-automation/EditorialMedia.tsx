@@ -10,7 +10,7 @@ export function EditorialMedia({ image, channel, sizes, eager = false }: {
 }) {
   const Icon = channel === "/blog" ? BookOpenText : Newspaper;
   return (
-    <div className={`cw-editorial-media${image ? "" : " cw-editorial-placeholder"}`}>
+    <div data-diagram={image?.src.startsWith("/editorial/") && image.source === "cowin-machine-authorized" && image.licenseStatus === "authorized" ? "" : undefined} className={`cw-editorial-media${image ? "" : " cw-editorial-placeholder"}`}>
       {image
         ? <Image src={image.src} alt={image.alt} fill sizes={sizes} loading={eager ? "eager" : undefined} fetchPriority={eager ? "high" : undefined} />
         : <Icon size={57} weight="light" aria-hidden="true" />}

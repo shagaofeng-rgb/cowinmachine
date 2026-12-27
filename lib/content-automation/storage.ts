@@ -3,6 +3,8 @@ import "server-only";
 
 import { promises as fs } from "node:fs";
 import path from "node:path";
+import { randomUUID } from "node:crypto";
+import { presentArticle } from "./editorial";
 import { cache } from "react";
 import { getContentArticleChannel, isThirdPartyBlogFamily, legacyThirdPartyBlogFamilies } from "@/lib/content-automation/channel";
 import { newsSql } from "@/lib/content-automation/database";
@@ -11,11 +13,16 @@ import type { ContentArticle, ContentAutomationState, ContentChannel, ContentIma
 const statePath = path.join(process.cwd(), "data", "content-automation", "content-state.json");
 const emptyState = (): ContentAutomationState => ({ version: 1, articles: [], runs: [] });
 
-export type ContentStore = { read(): Promise<ContentAutomationState>; write(state: ContentAutomationState): Promise<void> };
+type BlogStore = {
+  coverUsed: (digest: string, url: string, articleKey: string) => Promise<boolean>;
+  findBlog: (keys: string[]) => Promise<ContentArticle | undefined>;
+  saveBlog: (article: ContentArticle) => Promise<boolean>;
+};
+export type ContentStore = BlogStore & { read(): Promise<ContentAutomationState>; write(state: ContentAutomationState): Promise<void> };
 
 const array = <T>(value: unknown): T[] => Array.isArray(value) ? value as T[] : [];
 const date = (value: unknown) => value ? new Date(String(value)).toISOString() : undefined;
-export type PublishedArticleCard = Pick<ContentArticle, "id" | "slug" | "title" | "summary" | "channel" | "productFamily" | "industry" | "image" | "publishedAt" | "updatedAt">;
+export type PublishedArticleCard = Pick<ContentArticle, "id" | "slug" | "title" | "summary" | "channel" | "productFamily" | "industry" | "image" | "publishedAt" | "updatedAt"> & { edition?: boolean; failures?: string[] };
 const cardColumns = "id, slug, title, summary, product_category, industry, images, published_at, updated_at";
 
 function toCard(row: Record<string, unknown>): PublishedArticleCard {
@@ -47,7 +54,35 @@ function toArticle(row: Record<string, unknown>): ContentArticle {
   };
 }
 
+let fileQueue = Promise.resolve();
 export class FileContentStore implements ContentStore {
+  async coverUsed(digest: string, url: string, articleKey: string) {
+    return (await this.read()).articles.some((item) => item.similarityKey !== articleKey &&
+      (item.image?.digest === digest || item.image?.src === url));
+  }
+
+  async findBlog(keys: string[]) {
+    return (await this.read()).articles.find((article) => getArticleChannel(article) === "blog" && keys.includes(article.similarityKey));
+  }
+
+  async saveBlog(article: ContentArticle) {
+    const save = fileQueue.then(async () => {
+      const state = await this.read();
+      const current = state.articles.find((other) => other.slug === article.slug);
+      if (current) {
+        if (current.id !== article.id || current.image || !article.image || current.status !== "pending-review" && current.status !== "published") return false;
+        Object.assign(current, article);
+      } else state.articles.unshift(article);
+      if (article.status === "published" && !state.runs.some((run) => run.id === "external-blog-" + article.id)) {
+        state.runs.push({ id: "external-blog-" + article.id, startedAt: article.updatedAt, mode: "publish", dryRun: false, result: "published:blog" });
+      }
+      await this.write(state);
+      return true;
+    });
+    fileQueue = save.then(() => undefined, () => undefined);
+    return save;
+  }
+
   async read() {
     try { return JSON.parse(await fs.readFile(statePath, "utf8")) as ContentAutomationState; }
     catch (error) { if ((error as NodeJS.ErrnoException).code === "ENOENT") return emptyState(); throw error; }
@@ -55,11 +90,55 @@ export class FileContentStore implements ContentStore {
   async write(state: ContentAutomationState) {
     if (process.env.VERCEL === "1") throw new Error("File storage is not persistent on Vercel. Configure the Neon storage adapter.");
     await fs.mkdir(path.dirname(statePath), { recursive: true });
-    await fs.writeFile(statePath, `${JSON.stringify(state, null, 2)}\n`, "utf8");
+    const temporary = statePath + "." + randomUUID();
+    await fs.writeFile(temporary, `${JSON.stringify(state, null, 2)}\n`, "utf8");
+    await fs.rename(temporary, statePath);
   }
 }
 
 export class NeonContentStore implements ContentStore {
+  async coverUsed(digest: string, url: string, articleKey: string) {
+    const rows = await newsSql().query(
+      "SELECT 1 FROM news_articles WHERE topic_key <> $3 AND (images->0->>'digest'=$1 OR images->0->>'src'=$2) LIMIT 1",
+      [digest, url, articleKey],
+    );
+    return rows.length > 0;
+  }
+
+  async findBlog(keys: string[]) {
+    const [row] = await newsSql().query(
+      "SELECT * FROM news_articles WHERE topic_key = ANY($1::text[]) AND product_category = ANY($2::text[]) ORDER BY published_at DESC NULLS LAST LIMIT 1",
+      [keys, legacyThirdPartyBlogFamilies],
+    );
+    return row ? toArticle(row) : undefined;
+  }
+
+  async saveBlog(article: ContentArticle) {
+    // A single statement makes the first publication and its run atomic. Replays can only fill an empty cover.
+    const rows = await newsSql().query(
+      `WITH saved AS (
+         INSERT INTO news_articles (id,slug,status,title,summary,content,word_count,character_count,product_id,product_category,industry,application_scenario,topic_key,source_ids,citations,images,internal_links,seo_title,seo_description,canonical_url,similarity_score,quality_report,published_at,created_at,updated_at)
+         VALUES ($1::uuid,$2,$3,$4,$5,$6,$7,$8,$9,'external-blog',$10,$11,$12,'[]'::jsonb,'[]'::jsonb,$13::jsonb,$14,$4,$5,$15,0,$16::jsonb,$17,$18,$19)
+         ON CONFLICT (slug) DO UPDATE SET images=EXCLUDED.images,quality_report=EXCLUDED.quality_report,
+           status='published',updated_at=EXCLUDED.updated_at,published_at=COALESCE(news_articles.published_at,EXCLUDED.published_at)
+         WHERE news_articles.id=EXCLUDED.id AND news_articles.topic_key=EXCLUDED.topic_key
+           AND news_articles.status IN ('pending-review','published') AND news_articles.images='[]'::jsonb
+           AND EXCLUDED.status='published' AND jsonb_array_length(EXCLUDED.images)>0
+         RETURNING id, status, published_at
+       ), logged AS (
+         INSERT INTO news_runs (run_date,run_type,status,idempotency_key,started_at,finished_at)
+         SELECT (published_at AT TIME ZONE 'UTC')::date,'content-automation','published:blog','external-blog-' || id::text,published_at,published_at
+         FROM saved WHERE status='published' AND published_at=$19::timestamptz
+         ON CONFLICT (idempotency_key) DO NOTHING
+       ) SELECT id FROM saved`,
+      [article.id, article.slug, article.status, article.title, article.summary, article.body, article.body.split(/\s+/).length,
+        article.body.length, article.productUrl, article.industry, article.scenario, article.similarityKey,
+        JSON.stringify(article.image ? [article.image] : []), article.internalLinks, "https://cowinmachine.com/blog/" + article.slug,
+        JSON.stringify(article.qualityReport), article.publishedAt ?? null, article.createdAt, article.updatedAt],
+    );
+    return rows.length === 1;
+  }
+
   async read(): Promise<ContentAutomationState> {
     const sql = newsSql();
     const [articles, runs] = await Promise.all([
@@ -104,29 +183,59 @@ const readFilePublicArticles = cache(async () => {
 
 export const getPublishedArticle = cache(async (slug: string) => {
   const edition = industryEditions.find(item => item.slug === slug);
-  if (edition) return edition;
-  if (contentStore() instanceof FileContentStore) return (await readFilePublicArticles()).find((article) => article.slug === slug);
+  if (edition?.status === "published") return edition;
+  if (contentStore() instanceof FileContentStore) {
+    const article = (await readFilePublicArticles()).find((item) => item.slug === slug);
+    return article && presentArticle(article);
+  }
   const rows = await newsSql().query(
     `SELECT ${cardColumns}, content, status, product_id, application_scenario, topic_key, citations,
       internal_links, quality_report, created_at FROM news_articles WHERE slug = $1 AND status = 'published' LIMIT 1`,
     [slug],
   );
-  return rows[0] ? toArticle(rows[0]) : undefined;
+  return rows[0] ? presentArticle(toArticle(rows[0])) : undefined;
 });
 
-export const getPublishedArticles = cache(async (channel?: ContentChannel): Promise<PublishedArticleCard[]> => {
-  if (contentStore() instanceof FileContentStore) return (await readFilePublicArticles()).filter((article) => !channel || getArticleChannel(article) === channel);
-  const blogPredicate = "COALESCE(product_category, '') = ANY($1::text[])";
-  const scope = channel === "blog" ? `AND ${blogPredicate}` : channel === "news" ? `AND NOT (${blogPredicate})` : "";
-  const rows = await newsSql().query(
-    `SELECT ${cardColumns} FROM news_articles WHERE status = 'published' ${scope} ORDER BY published_at DESC NULLS LAST, slug ASC`,
-    channel ? [legacyThirdPartyBlogFamilies] : [],
-  );
-  const cards = rows.map(toCard);
-  if (channel === "blog") return cards;
-  const seen = new Set(cards.map(item => item.slug));
-  return cards.concat(industryEditions.filter(item => !seen.has(item.slug))).sort((a,b) => (b.publishedAt || "").localeCompare(a.publishedAt || ""));
+type PublicationRange = { start: string; end: string };
+
+export const getPublishedArticles = cache(async (channel?: ContentChannel, range?: PublicationRange): Promise<PublishedArticleCard[]> => {
+  let cards: PublishedArticleCard[];
+  if (contentStore() instanceof FileContentStore) {
+    cards = (await readFilePublicArticles()).map((item) => ({
+      ...item, failures: item.qualityReport.checks.filter((check) => !check.passed).map((check) => check.name),
+    }));
+  } else {
+    const fields = range ? cardColumns + ",quality_report->'checks' AS checks" : cardColumns;
+    const rows = await newsSql().query(
+      `SELECT ${fields} FROM news_articles WHERE status='published'
+       AND ($1::text IS NULL OR (COALESCE(product_category, '') = ANY($2::text[])) = ($1='blog'))
+       ${range ? "AND published_at >= $3 AND published_at < $4" : ""}`,
+      [channel ?? null, legacyThirdPartyBlogFamilies, ...(range ? [range.start, range.end] : [])],
+    );
+    cards = rows.map((row) => ({
+      ...toCard(row), failures: array<ContentQualityReport["checks"][number]>(row.checks).filter((check) => !check.passed).map((check) => check.name),
+    }));
+  }
+  const bySlug = new Map(cards.map((article) => [article.slug, presentArticle(article)]));
+  for (const item of industryEditions) {
+    if (item.status === "published") bySlug.set(item.slug, { ...item, edition: true });
+  }
+  return [...bySlug.values()].filter((item) => {
+    if (channel && getArticleChannel(item) !== channel) return false;
+    const time = Date.parse(item.publishedAt ?? "");
+    return !range || time >= Date.parse(range.start) && time < Date.parse(range.end);
+  }).sort((a, b) => Date.parse(b.publishedAt ?? "") - Date.parse(a.publishedAt ?? "") || a.slug.localeCompare(b.slug));
 });
+
+export async function pendingBlogCovers() {
+  if (contentStore() instanceof FileContentStore) {
+    return (await new FileContentStore().read()).articles.filter((item) => item.status === "pending-review" && !item.image && getArticleChannel(item) === "blog").slice(0, 20);
+  }
+  return (await newsSql().query(
+    `SELECT ${cardColumns} FROM news_articles WHERE status='pending-review' AND product_category='external-blog'
+     AND images='[]'::jsonb ORDER BY updated_at DESC LIMIT 20`,
+  )).map(toCard);
+}
 
 export const getPublishedNewsArticles = () => getPublishedArticles("news");
 export const getPublishedBlogArticles = () => getPublishedArticles("blog");

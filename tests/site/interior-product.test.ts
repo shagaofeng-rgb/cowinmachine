@@ -10,6 +10,13 @@ import { siteConfig } from "../../lib/site";
 const compressor = getProduct("compressed-air-equipment", "air-kszj18-17-183")!;
 const drill = getProduct("drilling-equipment", "rig-cs110-189")!;
 
+test("catalog buyer terms resolve only known spelling variants", () => {
+  const expected = filterCatalogProducts(catalogProducts, "compressor");
+  assert.ok(expected.length);
+  for (const q of ["compressors", "compresor", "Compresors"]) assert.deepEqual(filterCatalogProducts(catalogProducts, q), expected);
+  assert.deepEqual(filterCatalogProducts(catalogProducts, "KSZJ18-1799"), []);
+});
+
 test("model search matches the whole catalog and ignores case and model punctuation", () => {
   const search = readCatalogSearch("  kszj18 17  ");
   const results = filterCatalogProducts(catalogProducts, search);

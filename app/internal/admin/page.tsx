@@ -37,14 +37,14 @@ export default async function AdminOverviewPage({ searchParams }: Props) {
   const [dashboard, leads] = await Promise.all([getDashboardData(range), listLeads(range, page, pageSize, status)]);
 
   return <AdminShell active="/internal/admin" range={range}>
-    <header className="admin-topbar"><div><p className="eyebrow">私有管理</p><h1>运营数据总览</h1><p>{range.label} · 第一方、已同意的流量和询盘数据。</p></div><Link className="button button-primary" href="/request-a-quote">查看公开 RFQ 表单</Link></header>
+    <header className="admin-topbar"><div><p className="eyebrow">私有管理</p><h1>运营数据总览</h1><p>{range.label} · 访客和会话仅统计已同意分析的访问；询盘为全部入库记录。</p></div><Link className="button button-primary" href="/request-a-quote">查看公开 RFQ 表单</Link></header>
     <AdminDateFilters range={range} pathname="/internal/admin" />
 
     <section className="admin-metric-grid" aria-label="关键运营指标">
       <AdminMetricCard label="独立访客" value={dashboard.visitors} detail="日期范围内的匿名访客" />
       <AdminMetricCard label="访问会话" value={dashboard.visits} detail="页面访问会话" />
       <AdminMetricCard label="页面浏览" value={dashboard.pageViews} detail="已同意的访客" />
-      <AdminMetricCard label="新增询盘" value={dashboard.inquiries} detail="全部已入库记录" />
+      <AdminMetricCard label="新增询盘" value={dashboard.inquiries} detail="含未同意访问统计的询盘" />
       <AdminMetricCard label="报价按钮点击" value={dashboard.quoteClicks} detail="采购意向信号" />
       <AdminMetricCard label="开始填写" value={dashboard.inquiryStarts} detail="已同意统计的表单互动" />
     </section>

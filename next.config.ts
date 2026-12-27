@@ -13,6 +13,8 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Preserve the actual bind host for local rewrites (NextURL aliases 127.0.0.1 to localhost).
+  skipProxyUrlNormalize: process.env.VERCEL !== "1",
   images: {
     remotePatterns: [
       {

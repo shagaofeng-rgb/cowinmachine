@@ -92,8 +92,16 @@ export function readCatalogSearch(value: string | string[] | undefined) {
   return (typeof value === "string" ? value : "").slice(0, 100).trim().replace(/\s+/g, " ");
 }
 
+const terms = new Map([
+  ["compresor", "compressor"], ["compresors", "compressor"], ["compressers", "compressor"],
+  ...["compressor", "generator", "rig", "light", "tower", "bit", "tool", "drill", "separator", "hammer", "pipe", "magnet"].map(
+    (term): [string, string] => [term + "s", term],
+  ),
+]);
+
 function searchWords(value: string) {
-  return value.normalize("NFKC").toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+  const parts = value.normalize("NFKC").toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+  return parts.map((part) => terms.get(part) ?? part);
 }
 
 export function filterCatalogProducts(entries: Product[], search: string) {

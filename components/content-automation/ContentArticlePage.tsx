@@ -60,7 +60,7 @@ function ArticleBody({ lines }: { lines: string[] }) {
 
 export function ContentArticlePage({ article, relatedArticles = [], sectionName, sectionPath }: ContentArticlePageProps) {
   const isBlog = sectionPath === "/blog";
-  const type = isBlog ? "Equipment guide" : "Industry update";
+  const type = isBlog ? "Equipment guide" : article.slug.startsWith("technical-brief-") ? "Technical brief" : "Industry update";
   const lines = articleLines(article.body);
   const headings = lines.flatMap((line, index) => line.startsWith("## ") ? [{ id: sectionId(index), label: line.slice(3) }] : []);
   const readingMinutes = Math.max(1, Math.ceil(article.body.trim().split(/\s+/).filter(Boolean).length / 220));
@@ -84,7 +84,7 @@ export function ContentArticlePage({ article, relatedArticles = [], sectionName,
               <h1>{article.title}</h1>
               {article.summary && <p>{article.summary}</p>}
               <div className="cw-editorial-meta cw-article-dates">
-                {article.slug === "mobile-light-tower-night-work-hours" && <span>By {siteConfig.brandName}</span>}
+                <span>{isBlog ? "Contributed article published by" : "By"} {siteConfig.brandName}</span>
                 {article.publishedAt && <span>Published <EditorialDate value={article.publishedAt} long /></span>}
                 {article.updatedAt && article.updatedAt.slice(0, 10) !== article.publishedAt?.slice(0, 10) && <span>Updated <EditorialDate value={article.updatedAt} long /></span>}
                 <span>{readingMinutes} min read</span>
@@ -104,6 +104,14 @@ export function ContentArticlePage({ article, relatedArticles = [], sectionName,
           <div className="cw-article-main">
             {article.image && <EditorialMedia image={article.image} channel={sectionPath} sizes="(max-width: 760px) 92vw, 760px" eager />}
             <ArticleBody lines={lines} />
+            {isBlog && productPath === "/products/compressed-air-equipment" && <section className="cw-article-sources">
+              <h2>Check the air requirement</h2>
+              <p>Compare pressure and delivery at the same operating point. Confirm the available power supply and daily running hours before selecting equipment.</p>
+              <ul>
+                <li><Link className="cw-link" href="/products/compressed-air-equipment/air-zd10lg-8-122">ZD10LG-8: 0.8 MPa catalog pressure</Link></li>
+                <li><Link className="cw-link" href="/products/compressed-air-equipment/air-kylc-18-129">KYLC-18: 13 bar and 18.5 m³/min catalog delivery</Link></li>
+              </ul>
+            </section>}
             {sources.length > 0 && <section className="cw-article-sources"><h2>Sources</h2><ul>{sources.map((source) => <li key={source.id}><a className="cw-link" href={source.href} rel="noreferrer">{source.name}<ArrowUpRight size={15} aria-hidden="true" /></a></li>)}</ul></section>}
             <section className="cw-article-cta">
               <h2>Discuss your equipment requirements</h2>

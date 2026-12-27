@@ -1,8 +1,9 @@
 import "server-only";
 
+import { reportIncident } from "@/lib/operations-alert";
 import { createHash, randomUUID, timingSafeEqual } from "node:crypto";
 import { revalidatePath } from "next/cache";
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import {
   recordBlogWebhookEvent,
   type BlogWebhookEventStatus,
@@ -11,16 +12,27 @@ import {
 import { storeExternalBlogImage } from "@/lib/content-automation/external-blog-image-store";
 import { normalizeExternalBlogWebhookInput } from "@/lib/content-automation/external-blog-webhook-input";
 import { contentStore } from "@/lib/content-automation/storage";
-import type { ContentArticle, ContentImage } from "@/types/content-automation";
+import { blogFamilyPath } from "./editorial";
+import { verifyBlogPublication } from "./verify-blog-publication";
+import type { ContentArticle } from "@/types/content-automation";
 
-type WebhookInput = {
-  secretCandidates: string[];
-  classId: string;
-  title: string;
-  content: string;
-  authorId: string;
-  imageUrl: string;
-};
+type WebhookInput = ReturnType<typeof normalizeExternalBlogWebhookInput>;
+
+async function licensedCover(title: string) {
+  const endpoint = process.env.BLOG_LICENSED_MEDIA_SEARCH_URL;
+  if (!endpoint?.startsWith("https://")) return;
+  const result = await fetch(endpoint, {
+    method: "POST", redirect: "error", signal: AbortSignal.timeout(3500),
+    headers: { "Content-Type": "application/json", ...(process.env.BLOG_LICENSED_MEDIA_TOKEN
+      ? { Authorization: "Bearer " + process.env.BLOG_LICENSED_MEDIA_TOKEN } : {}) },
+    body: JSON.stringify({ title, category: blogFamilyPath(title), usage: "commercial-editorial" }),
+  }).catch(() => null);
+  if (!result?.ok) return;
+  const candidate = await result.json().catch(() => null);
+  if (candidate?.commercialUse === true && typeof candidate.imageUrl === "string" && typeof candidate.sourcePage === "string") {
+    return { imageUrl: candidate.imageUrl, sourcePage: candidate.sourcePage };
+  }
+}
 
 function response(code: 0 | 1, msg: string, status = 200) {
   return NextResponse.json({ code, msg }, { status, headers: { "Cache-Control": "no-store" } });
@@ -57,23 +69,6 @@ function htmlToMarkdown(value: string) {
     .slice(0, 120_000);
 }
 
-function localImage(imageUrl: string, title: string): ContentImage | undefined {
-  if (!imageUrl) return undefined;
-  try {
-    const url = new URL(imageUrl);
-    if (!["https://cowinmachine.com", "https://www.cowinmachine.com"].includes(url.origin)) return undefined;
-    if (!/\.(avif|gif|jpe?g|png|webp)$/i.test(url.pathname)) return undefined;
-    return {
-      src: url.pathname,
-      alt: `${title} — COWIN MACHINE Blog`,
-      source: "user-provided",
-      licenseStatus: "authorized",
-    };
-  } catch {
-    return undefined;
-  }
-}
-
 function coverImageDetail(imageStatus: BlogWebhookImageStatus, hasImageUrl: boolean) {
   if (!hasImageUrl) return "No cover image supplied.";
   if (imageStatus === "local-authorized") return "Authorized COWIN MACHINE image path accepted.";
@@ -93,8 +88,8 @@ async function revalidateArticle(article: ContentArticle) {
 async function readInput(request: Request): Promise<WebhookInput> {
   const type = request.headers.get("content-type") ?? "";
   if (type.includes("application/json")) {
-    const payload = await request.json().catch(() => ({})) as Record<string, unknown>;
-    return normalizeExternalBlogWebhookInput(payload, request.headers);
+    const payload = await request.json().catch(() => null);
+    return normalizeExternalBlogWebhookInput(payload && typeof payload === "object" ? payload : {}, request.headers);
   }
 
   const form = await request.formData().catch(() => null);
@@ -133,7 +128,7 @@ async function recordSafely(input: {
   } catch (error) {
     console.error("external-blog-webhook-audit-failed", {
       requestId: input.requestId,
-      error: error instanceof Error ? error.message : "unknown",
+      error: error instanceof Error ? error.name : "unknown",
     });
   }
 }
@@ -163,14 +158,14 @@ export async function publishExternalBlog(request: Request) {
 
   if (!input.secretCandidates.some((candidate) => sameSecret(candidate, expectedSecret))) {
     await recordSafely({ endpoint, status: "rejected", classId: input.classId, titleLength: input.title.length, contentLength: input.content.length, imageStatus: "none", reason: "invalid-secret", requestId });
-    console.warn("external-blog-webhook-auth-failed", { requestId, configuredLength: rawExpectedSecret?.length ?? 0, normalizedLength: expectedSecret.length, receivedCandidates: input.secretCandidates.length });
+    console.warn("external-blog-webhook-auth-failed", { requestId });
     return response(0, "秘钥错误", 401);
   }
 
   const title = clean(input.title, 200);
   const body = htmlToMarkdown(input.content);
   const validationClass = input.classId.toLowerCase() === "blog" || input.classId === "31";
-  const isPluginValidation = validationClass && (title.length < 8 || body.length < 80);
+  const isPluginValidation = validationClass && (!title || !body || (title.length < 8 && body.length < 80));
   if (isPluginValidation) {
     await recordSafely({ endpoint, status: "validation", classId: input.classId, titleLength: title.length, contentLength: body.length, imageStatus: "none", reason: "validation-request-no-article-created", requestId });
     return response(1, "接口验证成功（未创建文章）");
@@ -186,48 +181,48 @@ export async function publishExternalBlog(request: Request) {
   const store = contentStore();
 
   try {
-    const state = await store.read();
-    const existingArticle = state.articles.find((article) => article.similarityKey === similarityKey || article.similarityKey === `external-webhook:${digest}`);
-    const localCover = localImage(input.imageUrl, title);
-
-    if (existingArticle && (existingArticle.image || !input.imageUrl)) {
-      const imageStatus: BlogWebhookImageStatus = !input.imageUrl ? "none" : existingArticle.image ? "local-authorized" : "external-omitted";
-      await recordSafely({ endpoint, status: "duplicate", classId: input.classId, titleLength: title.length, contentLength: body.length, imageStatus, reason: "duplicate-content", articleId: existingArticle.id, requestId });
+    const keys = [similarityKey, "external-webhook:" + digest];
+    const existing = await store.findBlog(keys);
+    const receipt = { endpoint, classId: input.classId, titleLength: title.length, contentLength: body.length, requestId };
+    if (existing?.image && existing.status === "published") {
+      await recordSafely({ ...receipt, status: "duplicate", imageStatus: existing.image.src.startsWith("https:") ? "stored-external" : "local-authorized", reason: "duplicate-content", articleId: existing.id });
       return response(1, "发布成功（重复请求已忽略）");
     }
-
-    const storedCover = !input.imageUrl || localCover ? undefined : await storeExternalBlogImage({ imageUrl: input.imageUrl, title, digest });
-    const imageStatus: BlogWebhookImageStatus = !input.imageUrl ? "none" : localCover ? "local-authorized" : storedCover?.status ?? "external-omitted";
-    const image = localCover ?? storedCover?.image;
-
-    if (existingArticle) {
-      if (!image) {
-        await recordSafely({ endpoint, status: "duplicate", classId: input.classId, titleLength: title.length, contentLength: body.length, imageStatus, reason: storedCover?.reason ?? "cover-not-added", articleId: existingArticle.id, requestId });
-        return response(1, "发布成功（文章已存在，封面未能补充）");
-      }
-
-      const now = new Date().toISOString();
-      const updatedArticle: ContentArticle = {
-        ...existingArticle,
-        image,
-        updatedAt: now,
-        qualityReport: {
-          ...existingArticle.qualityReport,
-          checks: [
-            ...existingArticle.qualityReport.checks.filter((check) => check.name !== "cover-image-rights"),
-            { name: "cover-image-rights", passed: true, detail: coverImageDetail(imageStatus, true) },
-          ],
-        },
-      };
-      await store.write({ ...state, articles: state.articles.map((article) => article.id === existingArticle.id ? updatedArticle : article) });
-      await recordSafely({ endpoint, status: "published", classId: input.classId, titleLength: title.length, contentLength: body.length, imageStatus, reason: "cover-backfilled", articleId: existingArticle.id, requestId });
-      await revalidateArticle(updatedArticle);
-      return response(1, "发布成功（已补充封面）");
+    if (existing && existing.status !== "published" &&
+        !(existing.status === "pending-review" && existing.qualityReport.checks.some((check) => check.name === "cover-image-rights" && !check.passed))) {
+      await recordSafely({ ...receipt, status: "rejected", imageStatus: "none", reason: "editorial-review", articleId: existing.id });
+      return response(0, "稿件需人工审核", 409);
     }
+    const duplicate = (hash: string, url: string) => store.coverUsed(hash, url, existing?.similarityKey ?? similarityKey);
+    const startedAt = Date.now();
+    let stored: Awaited<ReturnType<typeof storeExternalBlogImage>> | undefined;
+    for (const imageUrl of new Set([input.imageUrl, input.alternateImage].filter(Boolean))) {
+      stored = await storeExternalBlogImage({ imageUrl, title, digest, sourcePage: input.sourcePage, duplicate });
+      if (stored.image || stored.status === "storage-unavailable" || Date.now() - startedAt > 11000) break;
+    }
+    if (!stored?.image && Date.now() - startedAt < 16000 && stored?.status !== "storage-unavailable") {
+      const licensed = await licensedCover(title);
+      if (licensed) {
+        stored = await storeExternalBlogImage({ ...licensed, title, digest, duplicate });
+        if (stored.image) stored.image.source = "commercially-licensed";
+      }
+    }
+    const imageStatus = stored?.status ?? "none";
+    const image = stored?.image;
+    const productUrl = blogFamilyPath(title);
+    const check = { name: "cover-image-rights", passed: Boolean(image), detail: stored?.reason ?? coverImageDetail(imageStatus, Boolean(image)) };
 
     const slugBase = title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 72) || "equipment-guide";
     const now = new Date().toISOString();
-    const article: ContentArticle = {
+    const article: ContentArticle = existing ? {
+      ...existing, image, updatedAt: now, publishedAt: existing.publishedAt ?? now,
+      status: "published",
+      discoveryStatus: "included-in-sitemap",
+      qualityReport: {
+        ...existing.qualityReport, passed: existing.qualityReport.checks.every((item) => item.name === check.name || item.passed) && check.passed,
+        checks: [...existing.qualityReport.checks.filter((item) => item.name !== check.name), check],
+      },
+    } : {
       id: randomUUID(),
       slug: `${slugBase}-${digest.slice(0, 10)}`,
       title,
@@ -235,24 +230,24 @@ export async function publishExternalBlog(request: Request) {
       body,
       channel: "blog",
       productFamily: "external-blog",
-      productUrl: "/products",
+      productUrl,
       industry: "Equipment guidance",
       scenario: "Third-party editorial publication",
       similarityKey,
       sources: [],
-      internalLinks: ["/products", "/blog", "/request-a-quote"],
+      internalLinks: [productUrl, "/blog", "/request-a-quote"],
       image,
-      status: "published",
+      status: image ? "published" : "pending-review",
       createdAt: now,
       updatedAt: now,
-      publishedAt: now,
-      discoveryStatus: "included-in-sitemap",
+      publishedAt: image ? now : undefined,
+      discoveryStatus: image ? "included-in-sitemap" : "discovery-pending",
       qualityReport: {
-        passed: true,
+        passed: check.passed,
         checks: [
           { name: "webhook-authentication", passed: true, detail: "Shared secret accepted." },
           { name: "category-routing", passed: true, detail: `External class_id ${input.classId || "not supplied"} routed to Blog.` },
-          { name: "cover-image-rights", passed: true, detail: coverImageDetail(imageStatus, Boolean(input.imageUrl)) },
+          check,
           { name: "source-author", passed: true, detail: input.authorId ? "Third-party author identifier received." : "No author identifier supplied." },
         ],
         titleSimilarity: 0,
@@ -261,20 +256,31 @@ export async function publishExternalBlog(request: Request) {
       },
     };
 
-    await store.write({
-      ...state,
-      articles: [article, ...state.articles],
-      runs: [...state.runs, { id: `external-blog-${article.id}`, startedAt: now, mode: "publish", dryRun: false, result: "published:blog" }],
-    });
-    await recordSafely({ endpoint, status: "published", classId: input.classId, titleLength: title.length, contentLength: body.length, imageStatus, articleId: article.id, requestId });
+    if (!existing || image) {
+      if (!await store.saveBlog(article)) {
+        const concurrent = await store.findBlog(keys);
+        if (concurrent?.status === "published" && concurrent.image) {
+          await recordSafely({ ...receipt, status: "duplicate", articleId: concurrent.id, imageStatus, reason: "concurrent-replay" });
+          return response(1, "发布成功（重复请求已忽略）");
+        }
+        await recordSafely({ ...receipt, status: "failed", imageStatus, reason: "retry-conflict" });
+        return response(0, "稿件更新中，请重试", 409);
+      }
+    }
+    if (!image) {
+      const reason = stored?.reason ?? "missing-cover";
+      await recordSafely({ ...receipt, status: "failed", articleId: article.id, imageStatus, reason });
+      reportIncident("blog-cover", requestId);
+      return response(0, "缺少可用封面，请带有效图片重推相同标题和正文", imageStatus === "none" || imageStatus === "invalid" ? 422 : 503);
+    }
+    await recordSafely({ ...receipt, status: "published", imageStatus, articleId: article.id, reason: existing ? "cover-backfilled" : undefined });
     await revalidateArticle(article);
-    if (imageStatus === "stored-external") return response(1, "发布成功（封面已托管）");
-    if (imageStatus === "storage-unavailable") return response(1, "发布成功（封面存储未配置）");
-    if (imageStatus === "external-omitted" || imageStatus === "invalid") return response(1, "发布成功（封面未使用）");
-    return response(1, "发布成功");
+    if (process.env.VERCEL_ENV === "production") after(() => verifyBlogPublication(article.slug, requestId, !existing?.publishedAt));
+    return response(1, existing ? "发布成功（已补充封面）" : imageStatus === "stored-external" ? "发布成功（封面已托管）" : "发布成功");
   } catch (error) {
     await recordSafely({ endpoint, status: "failed", classId: input.classId, titleLength: title.length, contentLength: body.length, imageStatus: input.imageUrl ? "external-omitted" : "none", reason: "database-write-failed", requestId });
-    console.error("external-blog-webhook-failed", { requestId, error: error instanceof Error ? error.message : "unknown" });
+    reportIncident("blog-publish", requestId);
+    console.error("external-blog-webhook-failed", { requestId, error: error instanceof Error ? error.name : "unknown" });
     return response(0, "数据录入失败，请重试", 503);
   }
 }

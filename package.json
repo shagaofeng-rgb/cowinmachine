@@ -28,6 +28,7 @@
     "next": "latest",
     "react": "latest",
     "react-dom": "latest",
+    "sharp": "0.35.4",
     "react-hook-form": "latest",
     "zod": "latest"
   },

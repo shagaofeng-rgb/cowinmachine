@@ -5,6 +5,8 @@ export type ExternalBlogWebhookInput = {
   content: string;
   authorId: string;
   imageUrl: string;
+  sourcePage: string;
+  alternateImage: string;
 };
 
 type Payload = Record<string, unknown>;
@@ -48,12 +50,16 @@ export function normalizeExternalBlogWebhookInput(payload: Payload, headers: Hea
     ...basicAuthorizationCandidates(authorization),
   ].filter(Boolean);
 
+  const content = first(payload, ["content", "article_content", "post_content", "body"], 160_001, text);
+  const inlineImage = content.match(/<img\b[^>]{0,2000}?\ssrc\s*=\s*["'](https:\/\/[^"']{1,2000})["']/i)?.[1];
   return {
     secretCandidates: [...new Set(secretCandidates)],
     classId: first(payload, ["class_id", "classId", "category_id", "categoryId"], 80),
     title: first(payload, ["title", "article_title", "post_title"], 240),
-    content: first(payload, ["content", "article_content", "post_content", "body"], 160_000, text),
+    content,
     authorId: first(payload, ["author_id", "authorId", "author", "admin"], 120),
-    imageUrl: first(payload, ["image_url", "imageUrl", "cover_url", "coverUrl", "image"], 2_000),
+    sourcePage: first(payload, ["source_url", "sourceUrl", "article_source_url", "image_page_url"], 2_000),
+    imageUrl: first(payload, ["source_image_url", "image_url", "imageUrl", "cover_url", "coverUrl", "image"], 2_000) || inlineImage?.replace(/&amp;/gi, "&") || "",
+    alternateImage: first(payload, ["source_og_image", "fallback_image_url"], 2_000) || inlineImage?.replace(/&amp;/gi, "&") || "",
   };
 }

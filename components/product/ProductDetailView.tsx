@@ -6,7 +6,7 @@ import { BreadcrumbJsonLd, ProductJsonLd } from "@/components/product/ProductJso
 import { ProductDetailTabs } from "@/components/product/ProductDetailTabs";
 import { ProductGallery } from "@/components/product/ProductGallery";
 import { TechnicalReviewCard } from "@/components/product/TechnicalReviewCard";
-import { publishedSpecifications, quickSpecifications, specificationEquivalent, trimRepeatedReviewNote } from "@/lib/catalog-presentation";
+import { getFamilyPresentation, publishedSpecifications, quickSpecifications, specificationEquivalent, trimRepeatedReviewNote } from "@/lib/catalog-presentation";
 import { productQuoteHref } from "@/lib/inquiry-context";
 import { isCanonicalProductRoute } from "@/lib/product-canonical";
 import { getProductDetailProfile } from "@/lib/product-detail-profiles";
@@ -15,6 +15,15 @@ import { productPath, productSections, type ProductSectionSlug } from "@/lib/pro
 import { getCategory, getProduct, products } from "@/lib/products";
 import { siteConfig } from "@/lib/site";
 import type { Product, ProductDetailProfile } from "@/types/product";
+
+const familyReading = {
+  "compressed-air-equipment": ["/blog/reliable-air-compressor-solutions-for-your-business-3b99ee82c9", "Specifying compressor pressure and flow"],
+  "generator-systems": ["/news/standby-generator-fuel-runtime-load", "Standby generator fuel, runtime and loads"],
+  "drilling-equipment": ["/news/drilling-rig-metres-completed-holes", "Drilled metres versus completed holes"],
+  "drilling-consumables": ["/news/diamond-drilling-metres-core-bit-order", "Planning a core bit order"],
+  "mobile-lighting-systems": ["/news/mobile-light-tower-work-area-shadow-plan", "Lighting coverage and shadows"],
+  "magnetic-separators": ["/news/technical-brief-planning-zd15lv-8-permanent-magnetic-separator-zd15lv-8-for-contaminant-removal-", "Contaminant removal: ZD15LV-8 planning example"],
+} as const;
 
 function ListBlock({ title, items }: { title: string; items: string[] }) {
   return (
@@ -66,7 +75,10 @@ function SectionContent({ product, profile, section, quoteHref }: {
             })}</tbody>
           </table>
         </div>
-      ) : <p className="cw-detail-lead">Verified model-specific values are not published for this record.</p>}
+      ) : <>
+        <p className="cw-detail-lead">Ask for a verified data sheet for {profile.model ?? product.name}. Include these requirements in your inquiry:</p>
+        <ListBlock title="Project inputs" items={getFamilyPresentation(product.category).fields} />
+      </>}
       <p className="cw-spec-note">Final values depend on the reviewed model and project configuration.</p>
       <Link className="cw-link" href={`${quoteHref}&request=verified-specifications`}>Request verified specifications <ArrowRight size={16} aria-hidden="true" /></Link>
     </>;
@@ -103,6 +115,7 @@ export function ProductDetailView({ product }: { product: Product }) {
   if (!category) return null;
   const profile = getProductDetailProfile(product);
   const quoteHref = productQuoteHref(product, profile.model);
+  const [readingPath, readingTitle] = familyReading[product.category];
   const quickSpecs = quickSpecifications(product.category, profile, 3);
   const photos = getGalleryPhotos(product).map((photo) => ({ ...photo, zoomable: isZoomablePhoto(photo) }));
   const needsReview = profile.publicationState === "configuration-review";
@@ -144,7 +157,7 @@ export function ProductDetailView({ product }: { product: Product }) {
               )}
               <div className="cw-detail-actions">
                 <Link className="cw-btn cw-btn-primary" href={quoteHref}>{needsReview ? "Request configuration review" : "Request a quote"} <ArrowRight size={18} aria-hidden="true" /></Link>
-                <Link className="cw-btn cw-btn-outline" href="/contact">Contact an engineer</Link>
+                <Link className="cw-btn cw-btn-outline" href={quoteHref + "&request=verified-specifications"}>Ask for specifications</Link>
               </div>
             </div>
           </div>
@@ -155,6 +168,11 @@ export function ProductDetailView({ product }: { product: Product }) {
         panels={productSections.map(({ slug }) => ({ slug, content: <SectionContent product={product} profile={profile} section={slug} quoteHref={quoteHref} /> }))}
         sidebar={<TechnicalReviewCard quoteHref={quoteHref} model={profile.model} />}
       />
+      <nav className="cw-wrap cw-product-reading" aria-label="Further reading">
+        <strong>Related reading</strong>
+        <Link className="cw-link" href={readingPath}>{readingTitle} <ArrowRight size={16} aria-hidden="true" /></Link>
+        {product.category === "compressed-air-equipment" && <Link className="cw-link" href="/news/compressed-air-continuous-drying-load">Continuous drying loads <ArrowRight size={16} aria-hidden="true" /></Link>}
+      </nav>
     </div>
   );
 }

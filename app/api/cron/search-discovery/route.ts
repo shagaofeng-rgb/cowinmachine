@@ -1,3 +1,4 @@
+import { reportIncident } from "@/lib/operations-alert";
 import { createSign } from "node:crypto";
 import { isAdminRequest, isSchedulerRequest } from "@/lib/content-automation/auth";
 import { getGoogleSearchConsoleConfig, type GoogleServiceAccount } from "@/lib/content-automation/google-search-console-config";
@@ -153,6 +154,7 @@ async function persist(result: Omit<SearchDiscoveryRecord, "recordedAt">) {
     const persisted = await recordSearchDiscovery(result);
     if (!persisted) console.warn("search.discovery.persistence", { status: "database-not-configured" });
   } catch (error) {
+    reportIncident("google-discovery");
     console.error("search.discovery.persistence", {
       status: "failed",
       error: error instanceof Error ? error.message : "Unknown persistence error.",

@@ -25,7 +25,7 @@ export async function proxy(request: NextRequest) {
   if (isCatalogResultsPath(pathname)) return new NextResponse(null, { status: 404 });
   const destination = catalogResultsDestination(request.method, request.nextUrl);
   if (destination) {
-    const resultsUrl = request.nextUrl.clone();
+    const resultsUrl = new URL(request.url);
     resultsUrl.pathname = destination;
     return NextResponse.rewrite(resultsUrl);
   }

@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
 import type { AnalyticsEventName, AnalyticsEventPayload } from "@/types/admin-operations";
 
 const consentKey = "cw_analytics_consent";
@@ -51,9 +51,9 @@ function send(eventName: AnalyticsEventName, pathname: string, metadata?: Record
   let ids: ReturnType<typeof analyticsIds>;
   try { ids = analyticsIds(); } catch { return; }
   const url = new URL(window.location.href);
-  const utm = Object.fromEntries([...url.searchParams.entries()].filter(([key]) => key.startsWith("utm_")).slice(0, 6));
+  const utm = Object.fromEntries([...url.searchParams.entries()].filter(([key]) => /^utm_(source|medium|campaign|term|content|id)$/.test(key)).slice(0, 6));
   const payload: AnalyticsEventPayload = {
-    eventId: id(), ...ids, eventName, pagePath: pathname, pageTitle: document.title,
+    eventId: id(), ...ids, eventName, pagePath: pathname, pageTitle: url.searchParams.has("q") ? "Catalog search" : document.title,
     referrer: cleanReferrer(), language: navigator.language, timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
     screen: `${window.screen.width}x${window.screen.height}`, ...productFromPath(pathname), metadata, utm,
   };
@@ -77,7 +77,9 @@ export function AnalyticsSettingsButton() {
   return <button type="button" className="footer-privacy-button" onClick={() => window.dispatchEvent(new Event(settingsEvent))}>Analytics settings</button>;
 }
 
-export function AnalyticsTracker({ inline = false }: { inline?: boolean }) {
+export function AnalyticsTracker() {
+  const query = useSearchParams();
+  const notice = useRef<HTMLElement>(null);
   const pathname = usePathname();
   const [consent, setConsent] = useState<"loading" | "pending" | "granted" | "rejected">("loading");
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -96,12 +98,35 @@ export function AnalyticsTracker({ inline = false }: { inline?: boolean }) {
   }, []);
 
   useEffect(() => {
+    if (!settingsOpen) return;
+    const trigger = document.activeElement;
+    notice.current?.focus();
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setSettingsOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      if (trigger instanceof HTMLElement && trigger.isConnected) trigger.focus();
+    };
+  }, [settingsOpen]);
+
+  useEffect(() => {
     if (consent === "granted") {
-      send("page_view", pathname);
+      const page = Number(query.get("page"));
+      const filters = {
+        page: Number.isSafeInteger(page) && page > 0 ? page : 1,
+        search: Boolean(query.get("q")?.trim()),
+        family: query.has("family") || query.has("category") || query.has("industry") || query.has("topic"),
+      };
+      send("page_view", pathname, filters);
+      if (/^\/products\/[^/]+$/.test(pathname)) send("category_view", pathname);
+      if ((pathname.startsWith("/products") || pathname === "/news" || pathname === "/blog")
+          && (filters.search || filters.family || filters.page > 1)) send("filter_used", pathname, filters);
       if (pathname.startsWith("/products/") && pathname.split("/").filter(Boolean).length === 3) send("product_view", pathname);
       if (pathname.startsWith("/news/") && pathname !== "/news") send("news_view", pathname);
     }
-  }, [consent, pathname]);
+  }, [consent, pathname, query]);
 
   useEffect(() => {
     if (consent !== "granted") return;
@@ -128,8 +153,8 @@ export function AnalyticsTracker({ inline = false }: { inline?: boolean }) {
   };
 
   if (pathname.startsWith("/internal") || consent === "loading" || (consent !== "pending" && !settingsOpen)) return null;
-  return <aside className={inline && !settingsOpen ? "analytics-consent analytics-consent-inline" : "analytics-consent"} aria-label="Analytics preference">
-    <p><strong>Analytics preference</strong><span>Optional visit statistics help us improve product information. If you send an inquiry, your visit may be linked to it. You can send an inquiry either way.</span></p>
-    <div><button className="button button-primary" onClick={() => choose("granted")}>Allow analytics</button><button className="button button-outline" onClick={() => choose("rejected")}>Essential only</button></div>
+  return <aside ref={notice} tabIndex={-1} className="analytics-consent analytics-consent-inline" aria-label="Analytics preference">
+    <p><strong>Analytics preference</strong><span>Optional analytics may link visits to inquiries. You can request a quote either way.</span></p>
+    <div><button className="button button-outline" onClick={() => choose("granted")}>Allow analytics</button><button className="button button-outline" onClick={() => choose("rejected")}>Essential only</button></div>
   </aside>;
 }

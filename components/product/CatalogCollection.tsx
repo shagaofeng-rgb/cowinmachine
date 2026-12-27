@@ -27,7 +27,7 @@ export function CatalogCollection({
             <label className="cw-search-field">
               <MagnifyingGlass aria-hidden="true" size={19} />
               <span className="sr-only">Equipment name or model</span>
-              <input type="search" name="q" defaultValue={search} maxLength={100} placeholder="Equipment name or model" />
+              <input key={search} autoComplete="off" type="search" name="q" defaultValue={search} maxLength={100} placeholder="Equipment name or model" />
             </label>
             <button className="cw-btn cw-btn-dark" type="submit">Search</button>
           </form>

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { QuoteLink } from "./QuoteLink";
 import { usePathname } from "next/navigation";
 import { CaretDown, List, SquaresFour } from "@phosphor-icons/react/ssr";
 import { useEffect, useRef, useState } from "react";
@@ -136,7 +137,7 @@ export function SiteHeader() {
         {desktopNavigation.slice(1).map(renderLink)}
       </nav>
       <div className="header-actions">
-        <Link className="button button-primary header-quote" href="/request-a-quote">Get a Quote</Link>
+        <QuoteLink className="button button-primary header-quote">Get a Quote</QuoteLink>
         <button ref={menuButton} className="menu-button" type="button" aria-expanded={drawer === "menu"}
           aria-controls={drawer === "menu" ? "site-menu-drawer" : undefined} onClick={() => setDrawer((value) => value === "menu" ? null : "menu")}>
           <List size={19} aria-hidden="true" /><span>Menu</span>

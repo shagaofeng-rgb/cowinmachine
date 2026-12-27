@@ -65,13 +65,21 @@ export async function recordBlogWebhookEvent(input: RecordEventInput) {
       event.titleLength,
       event.contentLength,
       storedImageStatus,
-      event.reason,
+      storedImageStatus === event.imageStatus ? event.reason : [event.imageStatus, event.reason].filter(Boolean).join(":"),
       event.articleId,
       event.requestId,
     ],
   );
 
   return true;
+}
+
+export async function isBlogPublicationOverdue() {
+  if (!isNewsDatabaseConfigured()) return false;
+  const [row] = await newsSql().query(
+    "SELECT max(occurred_at) < now() - interval '48 hours' AS overdue FROM inbound_blog_webhook_events WHERE status='published' AND COALESCE(reason,'') NOT LIKE '%cover-backfilled%'",
+  );
+  return row?.overdue === true;
 }
 
 export async function getRecentBlogWebhookEvents(limit = 20): Promise<BlogWebhookEvent[]> {
@@ -94,8 +102,9 @@ export async function getRecentBlogWebhookEvents(limit = 20): Promise<BlogWebhoo
     classId: row.class_id ? String(row.class_id) : null,
     titleLength: Number(row.title_length),
     contentLength: Number(row.content_length),
-    imageStatus: String(row.image_status) as BlogWebhookImageStatus,
-    reason: row.reason ? String(row.reason) : null,
+    imageStatus: String(row.reason).startsWith("stored-external") ? "stored-external"
+      : String(row.reason).startsWith("storage-unavailable") ? "storage-unavailable" : String(row.image_status) as BlogWebhookImageStatus,
+    reason: String(row.reason ?? "").replace(/^(stored-external|storage-unavailable):?/, "") || null,
     articleId: row.article_id ? String(row.article_id) : null,
     requestId: String(row.request_id),
   }));

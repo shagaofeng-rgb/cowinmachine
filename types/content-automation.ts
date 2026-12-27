@@ -14,6 +14,14 @@ export type ContentSource = {
 
 export type ContentImage = {
   src: string;
+  origin?: string;
+  sourceUrl?: string;
+  sourcePage?: string;
+  width?: number;
+  height?: number;
+  digest?: string;
+  mime?: string;
+  bytes?: number;
   alt: string;
   source: "cowin-machine-authorized" | "user-provided" | "commercially-licensed";
   licenseStatus: "authorized" | "not-required";

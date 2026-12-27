@@ -1,3 +1,4 @@
+import { reportIncident } from "@/lib/operations-alert";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { checkInquiryRateLimit, createLead } from "@/lib/admin-operations/analytics";
@@ -59,6 +60,7 @@ export async function POST(request: NextRequest) {
     if (!result) return NextResponse.json({ message: "This inquiry was already sent with different details. Reload the page to send a new inquiry." }, { status: 409 });
     return NextResponse.json({ ok: true, replayed: result.replayed, message: "Your request has been received. Our team will review the details and contact you using the information provided." });
   } catch (error) {
+    reportIncident("inquiry-write");
     console.error("inquiry-store-failed", { code: error && typeof error === "object" && "code" in error ? error.code : "unknown" });
     return NextResponse.json({ message: "Our inquiry system is temporarily unavailable. Please contact us by email or WhatsApp." }, { status: 503 });
   }
