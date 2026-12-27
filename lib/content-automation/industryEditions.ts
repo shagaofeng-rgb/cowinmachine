@@ -2,6 +2,66 @@ import type { ContentArticle } from "@/types/content-automation";
 
 export const industryEditions: ContentArticle[] = [
   {
+    "id": "74428b67-4f3a-5142-9feb-88fc4a750672",
+    "slug": "mobile-light-tower-night-work-hours",
+    "title": "How many hours will each mobile light tower run?",
+    "summary": "A loading bay may close at midnight while the gate stays open until sunrise. Giving both towers the same duty hours can distort a hire quote.",
+    "body": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product.\n\nOn December 26, The Patriot reported that theft of electrical cables and transformers had put 235 streetlights out of service on Delhi’s Barapullah Phase 3 corridor. The figure describes the extent of the outage.\n\n## Two locations on one hire request\n\nConsider a separate request from a depot. Deliveries run from 7 pm to midnight. The guard at the gate works until 5 am. Both areas need light at 7 pm, but a tower at the gate would run twice as long.\n\nWe would put each location on its own line. For the UST600L solar mobile light tower, the catalogue lists four 100 W lamps. With all four at rated power for five hours, the lamps alone would use 2 kWh.\n\n## What the energy figure leaves out\n\nThat calculation excludes losses and other loads. It tells the buyer nothing about how much charge the battery has at dusk or how much sunlight the panels will receive the next day.\n\nAsk the supplier for runtime under the proposed settings and local charging conditions. Keep a separate request for a lighting plan showing where the light has to fall. The number of failed streetlights cannot tell you how many towers to hire.\n\n[Compare mobile lighting towers](/products/mobile-lighting-systems)\n\nSource published on 26 December 2026.",
+    "channel": "news",
+    "productFamily": "mobile-lighting-systems",
+    "productUrl": "/products/mobile-lighting-systems",
+    "industry": "Temporary site lighting",
+    "scenario": "Comparing light tower runtime for different areas of a depot",
+    "similarityKey": "mobile-light-tower-night-work-hours",
+    "sources": [
+      {
+        "id": "243c3bb28992aad9",
+        "name": "The Patriot · Delhi: Cable theft leaves 235 Barapullah streetlights defunct",
+        "url": "https://thepatriot.in/delhi-ncr/delhi-cable-theft-leaves-235-streetlights-non-functional-on-barapullah-corridor-93701",
+        "publishedAt": "2026-12-26",
+        "sourceQuality": "secondary",
+        "primaryFact": "On December 26, The Patriot reported that theft of electrical cables and transformers had put 235 streetlights out of service on Delhi’s Barapullah Phase 3 corridor. The figure describes the extent of the outage."
+      }
+    ],
+    "internalLinks": [
+      "/products/mobile-lighting-systems"
+    ],
+    "image": {
+      "src": "/editorial/mobile-light-tower-night-work-hours.webp",
+      "alt": "Two mobile lighting trailers at separate work areas in a yard at dusk",
+      "source": "cowin-machine-authorized",
+      "licenseStatus": "not-required"
+    },
+    "status": "published",
+    "createdAt": "2026-12-27T09:27:20+08:00",
+    "updatedAt": "2026-12-27T09:27:20+08:00",
+    "publishedAt": "2026-12-27T09:27:20+08:00",
+    "discoveryStatus": "crawl-status-unknown",
+    "qualityReport": {
+      "passed": true,
+      "checks": [
+        {
+          "name": "source",
+          "passed": true,
+          "detail": "https://thepatriot.in/delhi-ncr/delhi-cable-theft-leaves-235-streetlights-non-functional-on-barapullah-corridor-93701"
+        },
+        {
+          "name": "illustration",
+          "passed": true,
+          "detail": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product."
+        },
+        {
+          "name": "archive",
+          "passed": true,
+          "detail": "Token Jaccard comparison against live news listing titles and excerpts."
+        }
+      ],
+      "titleSimilarity": 0.3333,
+      "bodySimilarity": 0.0659,
+      "internalLinkCount": 1
+    }
+  },
+  {
     "id": "a521038d-4cd3-5079-b448-60fc5a86cb40",
     "slug": "mobile-light-tower-work-area-shadow-plan",
     "title": "Where will a mobile light tower cast a shadow?",
