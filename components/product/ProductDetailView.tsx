@@ -10,7 +10,7 @@ import { getFamilyPresentation, publishedSpecifications, quickSpecifications, sp
 import { productQuoteHref } from "@/lib/inquiry-context";
 import { isCanonicalProductRoute } from "@/lib/product-canonical";
 import { getProductDetailProfile } from "@/lib/product-detail-profiles";
-import { getGalleryPhotos, isZoomablePhoto } from "@/lib/product-gallery";
+import { productMedia, isZoomablePhoto } from "@/lib/product-gallery";
 import { productPath, productSections, type ProductSectionSlug } from "@/lib/product-sections";
 import { getCategory, getProduct, products } from "@/lib/products";
 import { siteConfig } from "@/lib/site";
@@ -117,7 +117,7 @@ export function ProductDetailView({ product }: { product: Product }) {
   const quoteHref = productQuoteHref(product, profile.model);
   const [readingPath, readingTitle] = familyReading[product.category];
   const quickSpecs = quickSpecifications(product.category, profile, 3);
-  const photos = getGalleryPhotos(product).map((photo) => ({ ...photo, zoomable: isZoomablePhoto(photo) }));
+  const photos = productMedia(product).map((photo) => ({ ...photo, zoomable: isZoomablePhoto(photo) }));
   const needsReview = profile.publicationState === "configuration-review";
   const crumbs = [
     { label: "Products", href: "/products" },

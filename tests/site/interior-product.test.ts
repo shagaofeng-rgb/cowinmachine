@@ -3,7 +3,7 @@ import test from "node:test";
 import { catalogHref, catalogProducts, filterCatalogProducts, publishedSpecifications, quickSpecifications, readCatalogSearch, resolveCatalog } from "../../lib/catalog-presentation";
 import { normalizeInquiryProductUrl, productQuoteHref } from "../../lib/inquiry-context";
 import { getProductDetailProfile } from "../../lib/product-detail-profiles";
-import { getGalleryPhotos, isZoomablePhoto } from "../../lib/product-gallery";
+import { getGalleryPhotos, isZoomablePhoto, productMedia } from "../../lib/product-gallery";
 import { getProduct } from "../../lib/products";
 import { siteConfig } from "../../lib/site";
 
@@ -54,6 +54,13 @@ test("gallery uses real photo dimensions and only enlarges sufficiently detailed
   const large = getGalleryPhotos(drill);
   assert.equal(isZoomablePhoto(large[0]), true);
   assert.deepEqual(getGalleryPhotos({ name: "No photo", gallery: [] }), []);
+});
+
+test("Series-080 has a clearly labelled reference, not an invented product photo", () => {
+  const product = catalogProducts.find((item) => item.id === "cm-mag-080")!;
+  assert.deepEqual(getGalleryPhotos(product), []);
+  assert.match(productMedia(product)[0].alt, /photograph pending/i);
+  assert.ok(catalogProducts.every((item) => productMedia(item).length));
 });
 
 test("product quotation preserves the selected category and accepts safe relative product links", () => {

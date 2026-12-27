@@ -4,7 +4,7 @@ import { ProductDetailView } from "@/components/product/ProductDetailView";
 import { publishedSpecifications } from "@/lib/catalog-presentation";
 import { getProductCanonicalRedirect, isCanonicalProductRoute } from "@/lib/product-canonical";
 import { getProductDetailProfile } from "@/lib/product-detail-profiles";
-import { getGalleryPhotos } from "@/lib/product-gallery";
+import { productMedia } from "@/lib/product-gallery";
 import { productPath } from "@/lib/product-sections";
 import { getCategory, getProduct, products } from "@/lib/products";
 import { pageMetadata } from "@/lib/seo";
@@ -46,7 +46,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const modelSuffix = profile.model && !product.name.toLowerCase().includes(profile.model.toLowerCase()) ? ` (${profile.model})` : "";
   const title = profile.publicationState === "full-technical-content" ? `${product.name}${modelSuffix}` : `${product.name} | Request Configuration Review`;
   const metadata = pageMetadata(title, productDescription(product, profile), productPath(product));
-  const photo = getGalleryPhotos(product)[0];
+  const photo = productMedia(product)[0];
   if (photo) {
     const image = { url: photo.src, width: photo.width, height: photo.height, alt: photo.alt || product.name };
     metadata.openGraph = { ...metadata.openGraph, images: [image] };

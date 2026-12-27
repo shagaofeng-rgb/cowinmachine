@@ -5,6 +5,7 @@ import { EquipmentIcon } from "@/components/interior/EquipmentIcon";
 import { quickSpecifications } from "@/lib/catalog-presentation";
 import { productQuoteHref } from "@/lib/inquiry-context";
 import { getProductDetailProfile } from "@/lib/product-detail-profiles";
+import { productMedia } from "@/lib/product-gallery";
 import { productPath } from "@/lib/product-sections";
 import { getCategory } from "@/lib/products";
 import type { Product } from "@/types/product";
@@ -13,13 +14,13 @@ export function ProductCatalogCard({ product, showCategory = false }: { product:
   const profile = getProductDetailProfile(product);
   const specifications = quickSpecifications(product.category, profile, 2);
   const path = productPath(product);
-  const alt = product.gallery.find((photo) => photo.src === product.heroImage)?.alt ?? `${product.name} product view`;
+  const media = productMedia(product)[0];
 
   return (
     <article className="cw-equipment-card">
       <Link className="cw-equipment-media" href={path} aria-label={`View ${product.name}`}>
-        {product.heroImage
-          ? <Image src={product.heroImage} alt={alt} fill sizes="(max-width: 540px) 92vw, (max-width: 860px) 45vw, (max-width: 1100px) 30vw, 290px" />
+        {media
+          ? <Image src={media.src} alt={media.alt} fill sizes="(max-width: 540px) 92vw, (max-width: 860px) 45vw, (max-width: 1100px) 30vw, 290px" />
           : <span className="cw-no-photo"><EquipmentIcon family={product.category} size={46} /><span>Product photo unavailable</span></span>}
       </Link>
       <div className="cw-equipment-body">

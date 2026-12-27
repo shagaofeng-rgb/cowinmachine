@@ -21,6 +21,17 @@ export function getGalleryPhotos(product: Pick<Product, "heroImage" | "gallery" 
   });
 }
 
+// Keep the reference card out of the approved catalog photos and Product schema.
+export function productMedia(product: Product) {
+  const photos = getGalleryPhotos(product);
+  if (photos.length || product.id !== "cm-mag-080") return photos;
+  return [{
+    src: "/editorial/series-080-reference.webp",
+    alt: "Series-080 permanent magnetic separator configuration checklist. Product photograph pending.",
+    width: 1200, height: 720,
+  }];
+}
+
 export function isZoomablePhoto(photo: GalleryPhoto) {
   const { width = 0, height = 0 } = photo;
   return Math.max(width, height) >= 1000 && Math.min(width, height) >= 650;
