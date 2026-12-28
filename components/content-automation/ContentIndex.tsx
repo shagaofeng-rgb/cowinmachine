@@ -58,7 +58,7 @@ export function ContentIndex({
 
           {featured && (
             <article className="cw-news-feature">
-              {featured.slug === "mobile-light-tower-night-work-hours" ? (
+              {["water-well-drilling-rig-bore-diameter", "mobile-light-tower-night-work-hours"].includes(featured.slug) ? (
                 <Link href={articleHref(featured.slug)} className="cw-feature-image-link" aria-label={featured.title}>
                   <EditorialMedia image={featured.image} channel={sectionPath} sizes="(max-width: 760px) 92vw, 580px" eager />
                 </Link>

@@ -2,6 +2,66 @@ import type { ContentArticle } from "@/types/content-automation";
 
 export const industryEditions: ContentArticle[] = [
   {
+    "id": "5382f90f-a6a6-5585-8265-33040e601470",
+    "slug": "water-well-drilling-rig-bore-diameter",
+    "title": "Choosing an FY300 drilling rig for a hand-pump borehole",
+    "summary": "The community wants a hand pump. The driller still needs a bore diameter, a target depth and a description of the ground before quoting for the rig.",
+    "body": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product.\n\nOn December 23, MyJoyOnline reported on a hand-pump borehole for Apotdabogo No. 2 in Ghana’s Bawku West District. The hand pump tells us how residents would draw water. It gives a drilling contractor no dimensions for the bore.\n\n## Check which diameter is on the drawing\n\nA casing size copied from the materials list may be smaller than the drilled hole the designer requires. Where the design calls for several diameters, mark the depth at which each section changes.\n\nOur FY300 Water-Well Drilling Rig lists a hole diameter range of 140–325 mm and a catalogue depth of 300 m. Treat those figures as a first check. They don’t establish that a 325 mm hole can be drilled to 300 m in the ground at your site.\n\n## The widest section may be short\n\nSuppose a design calls for a wider opening through loose overburden and a narrower bore in rock. A single diameter on the enquiry can leave one part of that job out of the equipment review.\n\nSend COWIN MACHINE the diameter and depth of each section, the ground log and the drilling method. List the compressor and tooling already available so we can price the rig and any additional equipment separately.\n\n[See the FY300 water-well drilling rig](/products/drilling-equipment/rig-fy300-150)\n\nSource published on 23 December 2026.",
+    "channel": "news",
+    "productFamily": "drilling-equipment",
+    "productUrl": "/products/drilling-equipment/rig-fy300-150",
+    "industry": "Water well drilling",
+    "scenario": "Checking bore diameter and depth for a community water project",
+    "similarityKey": "water-well-drilling-rig-bore-diameter",
+    "sources": [
+      {
+        "id": "07dc28192f47342f",
+        "name": "MyJoyOnline · Apotdabogo No. 2 residents to end 40-year reliance on stream for drinking water - MyJoyOnline",
+        "url": "https://www.myjoyonline.com/apotdabogo-no-2-residents-to-end-40-year-reliance-on-stream-for-drinking-water/",
+        "publishedAt": "2026-12-23",
+        "sourceQuality": "secondary",
+        "primaryFact": "On December 23, MyJoyOnline reported on a hand-pump borehole for Apotdabogo No. 2 in Ghana’s Bawku West District. The hand pump tells us how residents would draw water. It gives a drilling contractor no dimensions for the bore."
+      }
+    ],
+    "internalLinks": [
+      "/products/drilling-equipment/rig-fy300-150"
+    ],
+    "image": {
+      "src": "/editorial/water-well-drilling-rig-bore-diameter.webp",
+      "alt": "A tracked drilling rig, compressor trailer and drill rods on a level site",
+      "source": "cowin-machine-authorized",
+      "licenseStatus": "not-required"
+    },
+    "status": "published",
+    "createdAt": "2026-12-28T09:22:59+08:00",
+    "updatedAt": "2026-12-28T09:22:59+08:00",
+    "publishedAt": "2026-12-28T09:22:59+08:00",
+    "discoveryStatus": "crawl-status-unknown",
+    "qualityReport": {
+      "passed": true,
+      "checks": [
+        {
+          "name": "source",
+          "passed": true,
+          "detail": "https://www.myjoyonline.com/apotdabogo-no-2-residents-to-end-40-year-reliance-on-stream-for-drinking-water/"
+        },
+        {
+          "name": "illustration",
+          "passed": true,
+          "detail": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product."
+        },
+        {
+          "name": "archive",
+          "passed": true,
+          "detail": "Token Jaccard comparison against live news listing titles and excerpts."
+        }
+      ],
+      "titleSimilarity": 0.125,
+      "bodySimilarity": 0.0573,
+      "internalLinkCount": 1
+    }
+  },
+  {
     "id": "74428b67-4f3a-5142-9feb-88fc4a750672",
     "slug": "mobile-light-tower-night-work-hours",
     "title": "Pricing UST600L light towers for two different night shifts",
