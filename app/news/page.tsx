@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { ContentIndex } from "@/components/content-automation/ContentIndex";
-import { getPublishedNewsArticles } from "@/lib/content-automation/storage";
+import { getPublishedNewsArticles } from "@/lib/content-automation/public-articles";
 import { getPageCount, newsPerPage, paginateItems, resolvePage } from "@/lib/pagination";
 import { pageMetadata } from "@/lib/seo";
 

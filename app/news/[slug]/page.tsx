@@ -5,7 +5,7 @@ import {
   getArticleChannel,
   getPublishedArticle,
   getPublishedNewsArticles,
-} from "@/lib/content-automation/storage";
+} from "@/lib/content-automation/public-articles";
 
 export const dynamic = "force-dynamic";
 
