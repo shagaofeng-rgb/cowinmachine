@@ -2,6 +2,66 @@ import type { ContentArticle } from "@/types/content-automation";
 
 export const industryEditions: ContentArticle[] = [
   {
+    "id": "f93b4fa1-eb95-5db4-8043-ddc37be6f2b3",
+    "slug": "generator-load-schedule-150-kva",
+    "title": "Why a 150 kVA generator quote needs a load list for each site",
+    "summary": "Divide 466 kW by five and you get 93.2 kW. That’s a perfectly good average and a poor specification for a generator.",
+    "body": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product.\n\nOn December 28, Kyiv1 reported that five generators with a combined capacity of 466 kW had been supplied to hospitals and an emergency centre in Kyiv. The combined figure doesn’t tell a contractor which loads each unit has to carry.\n\n## Check the two numbers on the nameplate\n\nOur BF-150KVA Silent Diesel Generator System lists 120 kW and 150 kVA. The ratio is 0.8 at the listed rating. Comparing the 93.2 kW average with 120 kW would leave both the actual site demand and its apparent power unknown.\n\nImagine one building with a pump motor that starts while the rest of the load is connected. A second building brings its loads on in stages. Even if their running totals match, the supplier needs to review two different starting sequences.\n\n## Which building needs the larger set?\n\nAsk the project engineer for running kW and kVA, motor starting details, permitted voltage dip and the required duty rating for each location.\n\nFor a BF-150KVA review, send one schedule per site. Identify the loads that must stay on together and ask us to flag the assumptions behind each proposed configuration.\n\n[See the BF-150KVA generator](/products/generator-systems/gen-bf-150kva-144)\n\nSource published on 28 December 2026.",
+    "channel": "news",
+    "productFamily": "generator-systems",
+    "productUrl": "/products/generator-systems/gen-bf-150kva-144",
+    "industry": "Standby power",
+    "scenario": "Reviewing loads at individual sites before selecting a generator",
+    "similarityKey": "generator-load-schedule-150-kva",
+    "sources": [
+      {
+        "id": "6499067f7b2f6cb3",
+        "name": "Kyiv1 · Kyiv hospitals received generators from Danish partners",
+        "url": "https://www.kyiv1.com/en/likarni-kyeva-otrymaly-heneratory-vid-danskyh-partneriv/",
+        "publishedAt": "2026-12-28",
+        "sourceQuality": "secondary",
+        "primaryFact": "On December 28, Kyiv1 reported that five generators with a combined capacity of 466 kW had been supplied to hospitals and an emergency centre in Kyiv. The combined figure doesn’t tell a contractor which loads each unit has to carry."
+      }
+    ],
+    "internalLinks": [
+      "/products/generator-systems/gen-bf-150kva-144"
+    ],
+    "image": {
+      "src": "/editorial/generator-load-schedule-150-kva.webp",
+      "alt": "Enclosed diesel generator on a concrete pad outside a building in winter",
+      "source": "cowin-machine-authorized",
+      "licenseStatus": "not-required"
+    },
+    "status": "published",
+    "createdAt": "2026-12-29T10:47:12+08:00",
+    "updatedAt": "2026-12-29T10:47:12+08:00",
+    "publishedAt": "2026-12-29T10:47:12+08:00",
+    "discoveryStatus": "crawl-status-unknown",
+    "qualityReport": {
+      "passed": true,
+      "checks": [
+        {
+          "name": "source",
+          "passed": true,
+          "detail": "https://www.kyiv1.com/en/likarni-kyeva-otrymaly-heneratory-vid-danskyh-partneriv/"
+        },
+        {
+          "name": "illustration",
+          "passed": true,
+          "detail": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product."
+        },
+        {
+          "name": "archive",
+          "passed": true,
+          "detail": "Token Jaccard comparison against live news listing titles and excerpts."
+        }
+      ],
+      "titleSimilarity": 0.1,
+      "bodySimilarity": 0.0692,
+      "internalLinkCount": 1
+    }
+  },
+  {
     "id": "5382f90f-a6a6-5585-8265-33040e601470",
     "slug": "water-well-drilling-rig-bore-diameter",
     "title": "Choosing an FY300 drilling rig for a hand-pump borehole",

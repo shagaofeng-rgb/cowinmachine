@@ -66,7 +66,7 @@ export function ContentArticlePage({ article, relatedArticles = [], sectionName,
   const readingMinutes = Math.max(1, Math.ceil(article.body.trim().split(/\s+/).filter(Boolean).length / 220));
   const normalizedProductUrl = normalizeInquiryProductUrl(article.productUrl);
   const productPath = normalizedProductUrl ? new URL(normalizedProductUrl).pathname : "/products";
-  const quoteHref = article.slug === "water-well-drilling-rig-bore-diameter" ? "/request-a-quote?product=FY300+Water-Well+Drilling+Rig&productUrl=%2Fproducts%2Fdrilling-equipment%2Frig-fy300-150&category=drilling-equipment&productModel=FY300&request=verified-specifications" : article.slug === "mobile-light-tower-night-work-hours" ? "/request-a-quote?product=UST600L+Solar+Mobile+Light+Tower&productUrl=%2Fproducts%2Fmobile-lighting-systems%2Ftower-ust600l-090&category=mobile-lighting-systems&productModel=UST600L" : productPath !== "/products" ? `/request-a-quote?productUrl=${encodeURIComponent(productPath)}` : "/request-a-quote";
+  const quoteHref = article.slug === "generator-load-schedule-150-kva" ? "/request-a-quote?product=BF-150KVA+Silent+Diesel+Generator+System&productUrl=%2Fproducts%2Fgenerator-systems%2Fgen-bf-150kva-144&category=generator-systems&productModel=BF-150KVA&request=verified-specifications" : article.slug === "water-well-drilling-rig-bore-diameter" ? "/request-a-quote?product=FY300+Water-Well+Drilling+Rig&productUrl=%2Fproducts%2Fdrilling-equipment%2Frig-fy300-150&category=drilling-equipment&productModel=FY300&request=verified-specifications" : article.slug === "mobile-light-tower-night-work-hours" ? "/request-a-quote?product=UST600L+Solar+Mobile+Light+Tower&productUrl=%2Fproducts%2Fmobile-lighting-systems%2Ftower-ust600l-090&category=mobile-lighting-systems&productModel=UST600L" : productPath !== "/products" ? `/request-a-quote?productUrl=${encodeURIComponent(productPath)}` : "/request-a-quote";
   const sources = article.sources.flatMap((source) => {
     const href = safeArticleLink(source.url);
     return href ? [{ ...source, href }] : [];
@@ -116,7 +116,7 @@ export function ContentArticlePage({ article, relatedArticles = [], sectionName,
             <section className="cw-article-cta">
               <h2>Discuss your equipment requirements</h2>
               <div>
-                <Link className="cw-btn cw-btn-primary" href={quoteHref}>{article.slug === "water-well-drilling-rig-bore-diameter" ? "Request an FY300 site review" : article.slug === "mobile-light-tower-night-work-hours" ? "Request a UST600L quote" : "Request a quote"} <ArrowRight size={17} aria-hidden="true" /></Link>
+                <Link className="cw-btn cw-btn-primary" href={quoteHref}>{article.slug === "generator-load-schedule-150-kva" ? "Check the BF-150KVA against your load" : article.slug === "water-well-drilling-rig-bore-diameter" ? "Request an FY300 site review" : article.slug === "mobile-light-tower-night-work-hours" ? "Request a UST600L quote" : "Request a quote"} <ArrowRight size={17} aria-hidden="true" /></Link>
                 <Link className="cw-btn cw-btn-outline" href={productPath}>{productPath === "/products" ? "Browse equipment" : "View related equipment"}</Link>
                 <a className="cw-link" href={whatsappHref}>WhatsApp</a>
               </div>
