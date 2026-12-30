@@ -2,6 +2,66 @@ import type { ContentArticle } from "@/types/content-automation";
 
 export const industryEditions: ContentArticle[] = [
   {
+    "id": "d9ba9349-643a-53bc-8aa4-3eb510113df6",
+    "slug": "rc-drilling-air-compressor-20-25-bar",
+    "title": "A 20 or 25 bar compressor for reverse circulation drilling?",
+    "summary": "A hire desk can get closer to a compressor quote with one hammer data sheet than with the total metres in a drilling programme.",
+    "body": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product.\n\nOn 17 December, Mining.com.au reported that Novo had completed a cultural survey at Teichman in Western Australia and planned reverse circulation drilling for the first quarter of 2027. The report also covered 2,237 metres already drilled across 13 holes at Clone in New South Wales.\n\n## Keep the two jobs separate\n\nThose metres belong to Clone. Even a confirmed metreage for Teichman wouldn’t tell a contractor the air demand at a single hole. For a new mobilisation, we’d start with the tool’s required pressure and air consumption at the proposed duty.\n\nOur ZD-20/20 listing shows 20 bar and 20 m³/min free air delivery. The ZD-40/25 diesel screw air compressor is listed at 25 bar and 40 m³/min. Check both figures against the manufacturer’s performance data for the same operating point.\n\n## Where a pressure-only quote goes wrong\n\nSuppose the equipment needs 24 m³/min on the same free-air basis. A pressure requirement below 20 bar could still leave the smaller unit short on volume. The larger one merits a check against site conditions and line losses.\n\nSend the hammer reference, air demand, hose length and bore, site elevation and the deepest planned hole. Ask us for the performance data at that duty before booking transport.\n\n[See the ZD-40/25 compressor](/products/compressed-air-equipment/air-zd-40-25-135)\n\nSource published on 17 December 2026.",
+    "channel": "news",
+    "productFamily": "compressed-air-equipment",
+    "productUrl": "/products/compressed-air-equipment/air-zd-40-25-135",
+    "industry": "Exploration drilling",
+    "scenario": "Checking air demand and working pressure against the hammer data",
+    "similarityKey": "rc-drilling-air-compressor-20-25-bar",
+    "sources": [
+      {
+        "id": "09c982465852bc11",
+        "name": "Mining.com.au · Novo prepares for reverse circulation drilling at Teichman",
+        "url": "https://mining.com.au/novo-prepares-for-reverse-circulation-drilling-at-teichman/",
+        "publishedAt": "2026-12-17",
+        "sourceQuality": "secondary",
+        "primaryFact": "On 17 December, Mining.com.au reported that Novo had completed a cultural survey at Teichman in Western Australia and planned reverse circulation drilling for the first quarter of 2027. The report also covered 2,237 metres already drilled across 13 holes at Clone in New South Wales."
+      }
+    ],
+    "internalLinks": [
+      "/products/compressed-air-equipment/air-zd-40-25-135"
+    ],
+    "image": {
+      "src": "/editorial/rc-drilling-air-compressor-20-25-bar.webp",
+      "alt": "A skid-mounted diesel compressor with coiled hose and a drill mast in the distance",
+      "source": "cowin-machine-authorized",
+      "licenseStatus": "not-required"
+    },
+    "status": "published",
+    "createdAt": "2026-12-30T10:34:23+08:00",
+    "updatedAt": "2026-12-30T10:34:23+08:00",
+    "publishedAt": "2026-12-30T10:34:23+08:00",
+    "discoveryStatus": "crawl-status-unknown",
+    "qualityReport": {
+      "passed": true,
+      "checks": [
+        {
+          "name": "source",
+          "passed": true,
+          "detail": "https://mining.com.au/novo-prepares-for-reverse-circulation-drilling-at-teichman/"
+        },
+        {
+          "name": "illustration",
+          "passed": true,
+          "detail": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product."
+        },
+        {
+          "name": "archive",
+          "passed": true,
+          "detail": "Token Jaccard comparison against live news listing titles and excerpts."
+        }
+      ],
+      "titleSimilarity": 0.1765,
+      "bodySimilarity": 0.0523,
+      "internalLinkCount": 1
+    }
+  },
+  {
     "id": "f93b4fa1-eb95-5db4-8043-ddc37be6f2b3",
     "slug": "generator-load-schedule-150-kva",
     "title": "Why a 150 kVA generator quote needs a load list for each site",
