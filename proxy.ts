@@ -22,6 +22,21 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(canonicalUrl, 301);
   }
 
+  if (pathname === "/news-results" || pathname === "/quote-results") {
+    return new NextResponse(null, { status: 404 });
+  }
+  if (request.method === "GET" || request.method === "HEAD") {
+    const query = request.nextUrl.searchParams;
+    const quoteFields = ["request", "productUrl", "category", "country", "application", "material", "quantity", "requirements"];
+    const isPrefill = pathname === "/request-a-quote" && quoteFields.some((key) => query.has(key));
+    const isFilteredNews = pathname === "/news" && (query.has("page") || query.has("industry"));
+    if (isPrefill || isFilteredNews) {
+      const target = new URL(request.url);
+      target.pathname = isPrefill ? "/quote-results" : "/news-results";
+      return NextResponse.rewrite(target);
+    }
+  }
+
   if (isCatalogResultsPath(pathname)) return new NextResponse(null, { status: 404 });
   const destination = catalogResultsDestination(request.method, request.nextUrl);
   if (destination) {

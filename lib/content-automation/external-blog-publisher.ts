@@ -81,6 +81,7 @@ function coverImageDetail(imageStatus: BlogWebhookImageStatus, hasImageUrl: bool
 async function revalidateArticle(article: ContentArticle) {
   revalidatePath("/blog");
   revalidatePath(`/blog/${article.slug}`);
+  revalidatePath(`/news/${article.slug}`); // Refresh any cached legacy redirect or miss.
   revalidatePath("/sitemap.xml");
   revalidatePath("/blog-feed.xml");
 }
