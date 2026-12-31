@@ -7,7 +7,10 @@ import {
   getPublishedNewsArticles,
 } from "@/lib/content-automation/storage";
 
-export const dynamic = "force-dynamic";
+// Generate News on first access. Published News cards carry the expiry tag,
+// including on a miss so an editor can publish a previously missing URL.
+export const revalidate = 7200;
+export function generateStaticParams() { return []; }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const article = await getPublishedArticle((await params).slug);
@@ -33,7 +36,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function NewsArticlePage({ params }: { params: Promise<{ slug: string }> }) {
   const article = await getPublishedArticle((await params).slug);
-  if (!article) notFound();
+  if (!article) {
+    await getPublishedNewsArticles();
+    notFound();
+  }
   if (getArticleChannel(article) === "blog") permanentRedirect("/blog/" + article.slug);
   const newsArticles = await getPublishedNewsArticles();
   const currentIndex = newsArticles.findIndex((item) => item.id === article.id);
