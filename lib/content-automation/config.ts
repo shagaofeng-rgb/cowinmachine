@@ -8,7 +8,7 @@ export function contentAutomationConfig() {
   return {
     schedule: process.env.CONTENT_SCHEDULE ?? "45 1 * * *",
     mode,
-    autoPublish: process.env.AUTO_PUBLISH !== "false",
+    autoPublish: false,
     storageAdapter: process.env.CONTENT_STORAGE_ADAPTER ?? ((process.env.DATABASE_URL ?? process.env.POSTGRES_URL) ? "neon" : "file"),
     adminEnabled: asBoolean(process.env.CONTENT_ADMIN_ENABLED),
     adminPublishEnabled: asBoolean(process.env.CONTENT_ADMIN_ALLOW_PUBLISH),

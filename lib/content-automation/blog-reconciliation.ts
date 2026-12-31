@@ -1,4 +1,5 @@
 import "server-only";
+import { expirePublicArticles } from "./storage";
 
 import { legacyThirdPartyBlogFamilies } from "@/lib/content-automation/channel";
 import { isNewsDatabaseConfigured, newsSql } from "@/lib/content-automation/database";
@@ -34,6 +35,7 @@ export async function reconcileLegacyThirdPartyBlogArticles(): Promise<BlogRecon
     [siteConfig.siteUrl, [...legacyThirdPartyBlogFamilies]],
   );
 
+  if (needsMigration.length > 0) expirePublicArticles();
   return {
     eligible: existing.length,
     migrated: needsMigration.length,

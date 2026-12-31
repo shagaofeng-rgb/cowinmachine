@@ -74,6 +74,9 @@ async function draftBody(item: QueueItem) {
 export type AutomationResult = { mode: "draft" | "publish"; dryRun: boolean; status: "drafted" | "published" | "blocked" | "nothing-eligible"; articleId?: string; reasons: string[] };
 
 export async function runContentAutomation(options: { dryRun: boolean; allowManualPublish?: boolean } = { dryRun: false }): Promise<AutomationResult> {
+  if (!options.allowManualPublish && !isAutoPublishEnabled()) {
+    return { mode: contentAutomationConfig().mode, dryRun: options.dryRun, status: "blocked", reasons: ["News automation is retired."] };
+  }
   const { queue, candidates, canonical } = await loadInputs();
   const store = contentStore();
   const state = await store.read();
