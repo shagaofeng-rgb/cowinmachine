@@ -2,6 +2,66 @@ import type { ContentArticle } from "@/types/content-automation";
 
 export const industryEditions: ContentArticle[] = [
   {
+    "id": "f2f71324-5923-5aea-a918-3c512adae81a",
+    "slug": "diesel-light-tower-separate-service-truck",
+    "title": "When the service truck moves, does the light go with it?",
+    "summary": "Suppose a crew needs light for three more hours and the truck is due elsewhere in twenty minutes. Is it worth hiring a light tower?",
+    "body": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product.\n\nOn 24 December 2026, Chengli published a case account of a wastewater operator using one response vehicle for drainage, mobile lighting and tool transport. The manufacturer described work around pump rooms and pipe galleries. It didn’t identify the site or give a call-out timetable.\n\n## When the truck can leave\n\nOur example assumes the lighting depends on the truck staying put. If the existing lamps can be left on site with independent power, we’d check that option before adding another trailer to the hire.\n\nWhere lighting has to stay after the vehicle moves, consider the UGT4000PLED diesel light tower. The catalogue gives a weight of 1,300 kg and a 7.5 m mast with a 9 m option. The site has to accommodate the delivery route and the deployed unit.\n\n## What to put on the access sketch\n\nMark the narrowest gate, turns, overhead restrictions and the area that needs light. Ask for the transport dimensions and deployed footprint for the proposed configuration. The mast height by itself won’t tell you whether the trailer fits or how well the crew can see.\n\nTell us how long the two jobs overlap, where the tower can stand and what access the works can provide. We can review the required drawings and lighting data for the hire specification.\n\n[See the UGT4000PLED tower](/products/mobile-lighting-systems/tower-ugt4000pled-106)\n\nSource published on 24 December 2026.",
+    "channel": "news",
+    "productFamily": "mobile-lighting-systems",
+    "productUrl": "/products/mobile-lighting-systems/tower-ugt4000pled-106",
+    "industry": "Wastewater maintenance",
+    "scenario": "Checking site access for a standalone lighting tower",
+    "similarityKey": "diesel-light-tower-separate-service-truck",
+    "sources": [
+      {
+        "id": "9bbbf36bcdaf66b5",
+        "name": "Chengli Special Automobile · 某污水处理单位采用程力汽车救险车开展应急维修应用案例",
+        "url": "https://www.chenglix.com/drainage-rescue-news/4200074.html",
+        "publishedAt": "2026-12-24",
+        "sourceQuality": "secondary",
+        "primaryFact": "On 24 December 2026, Chengli published a case account of a wastewater operator using one response vehicle for drainage, mobile lighting and tool transport. The manufacturer described work around pump rooms and pipe galleries. It didn’t identify the site or give a call-out timetable."
+      }
+    ],
+    "internalLinks": [
+      "/products/mobile-lighting-systems/tower-ugt4000pled-106"
+    ],
+    "image": {
+      "src": "/editorial/diesel-light-tower-separate-service-truck.webp",
+      "alt": "Towable lighting tower with its mast stowed beside a wastewater works service entrance",
+      "source": "cowin-machine-authorized",
+      "licenseStatus": "not-required"
+    },
+    "status": "published",
+    "createdAt": "2026-12-31T09:19:38+08:00",
+    "updatedAt": "2026-12-31T09:19:38+08:00",
+    "publishedAt": "2026-12-31T09:19:38+08:00",
+    "discoveryStatus": "crawl-status-unknown",
+    "qualityReport": {
+      "passed": true,
+      "checks": [
+        {
+          "name": "source",
+          "passed": true,
+          "detail": "https://www.chenglix.com/drainage-rescue-news/4200074.html"
+        },
+        {
+          "name": "illustration",
+          "passed": true,
+          "detail": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product."
+        },
+        {
+          "name": "archive",
+          "passed": true,
+          "detail": "Token Jaccard comparison against live news listing titles and excerpts."
+        }
+      ],
+      "titleSimilarity": 0.0588,
+      "bodySimilarity": 0.0659,
+      "internalLinkCount": 1
+    }
+  },
+  {
     "id": "d9ba9349-643a-53bc-8aa4-3eb510113df6",
     "slug": "rc-drilling-air-compressor-20-25-bar",
     "title": "A 20 or 25 bar compressor for reverse circulation drilling?",

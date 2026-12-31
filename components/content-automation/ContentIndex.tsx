@@ -58,7 +58,7 @@ export function ContentIndex({
 
           {featured && (
             <article className="cw-news-feature">
-              {["rc-drilling-air-compressor-20-25-bar", "generator-load-schedule-150-kva", "water-well-drilling-rig-bore-diameter", "mobile-light-tower-night-work-hours"].includes(featured.slug) ? (
+              {["diesel-light-tower-separate-service-truck", "rc-drilling-air-compressor-20-25-bar", "generator-load-schedule-150-kva", "water-well-drilling-rig-bore-diameter", "mobile-light-tower-night-work-hours"].includes(featured.slug) ? (
                 <Link href={articleHref(featured.slug)} className="cw-feature-image-link" aria-label={featured.title}>
                   <EditorialMedia image={featured.image} channel={sectionPath} sizes="(max-width: 760px) 92vw, 580px" eager />
                 </Link>
