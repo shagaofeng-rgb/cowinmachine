@@ -6,6 +6,7 @@ import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { presentArticle } from "./editorial";
 import { cache } from "react";
+import { revalidateTag, unstable_cache } from "next/cache";
 import { getContentArticleChannel, isThirdPartyBlogFamily, legacyThirdPartyBlogFamilies } from "@/lib/content-automation/channel";
 import { newsSql } from "@/lib/content-automation/database";
 import type { ContentArticle, ContentAutomationState, ContentChannel, ContentImage, ContentQualityReport, ContentSource } from "@/types/content-automation";
@@ -161,6 +162,7 @@ export class NeonContentStore implements ContentStore {
         [article.id,article.slug,article.status,article.title,article.summary,article.body,words,article.body.length,article.productUrl,storedProductFamily,article.industry,article.scenario,article.similarityKey,article.sources.map((source) => source.id),JSON.stringify(article.sources),JSON.stringify(article.image ? [article.image] : []),article.internalLinks,article.title,article.summary,`https://cowinmachine.com/${channel}/${article.slug}`,article.qualityReport.bodySimilarity,JSON.stringify(article.qualityReport),article.publishedAt ?? null,article.createdAt,article.updatedAt],
       );
     }
+    if (state.articles.length > 0) expirePublicArticles();
     for (const run of state.runs) {
       await sql.query("INSERT INTO news_runs (run_date,run_type,status,idempotency_key,started_at,finished_at) VALUES ($1,$2,$3,$4,$5,$6) ON CONFLICT (idempotency_key) DO NOTHING",[run.startedAt.slice(0,10),"content-automation",run.result,run.id,run.startedAt,run.startedAt]);
     }
@@ -181,6 +183,16 @@ const readFilePublicArticles = cache(async () => {
     .sort((a,b) => (b.publishedAt ?? "").localeCompare(a.publishedAt ?? "") || a.slug.localeCompare(b.slug));
 });
 
+// Only published News cards have no external writer. Keep all Blog, mixed
+// sitemap, detail and admin reads live so a new webhook post is visible even
+// when another deployment handled the write.
+const publicArticleTag = "cowinmachine:published-news-cards:v2";
+const publicArticleOptions = { revalidate: 7200, tags: [publicArticleTag] };
+
+export function expirePublicArticles() {
+  revalidateTag(publicArticleTag, { expire: 0 });
+}
+
 export const getPublishedArticle = cache(async (slug: string) => {
   const edition = industryEditions.find(item => item.slug === slug);
   if (edition?.status === "published") return edition;
@@ -198,6 +210,25 @@ export const getPublishedArticle = cache(async (slug: string) => {
 
 type PublicationRange = { start: string; end: string };
 
+async function readCards(channel?: ContentChannel, range?: PublicationRange): Promise<PublishedArticleCard[]> {
+  const fields = range ? cardColumns + ",quality_report->'checks' AS checks" : cardColumns;
+  const rows = await newsSql().query(
+    `SELECT ${fields} FROM news_articles WHERE status='published'
+     AND ($1::text IS NULL OR (COALESCE(product_category, '') = ANY($2::text[])) = ($1='blog'))
+     ${range ? "AND published_at >= $3 AND published_at < $4" : ""}`,
+    [channel ?? null, legacyThirdPartyBlogFamilies, ...(range ? [range.start, range.end] : [])],
+  );
+  return rows.map((row) => ({
+    ...toCard(row), failures: array<ContentQualityReport["checks"][number]>(row.checks).filter((check) => !check.passed).map((check) => check.name),
+  }));
+}
+
+const readPublicNewsCards = unstable_cache(
+  () => readCards("news"),
+  [publicArticleTag],
+  publicArticleOptions,
+);
+
 export const getPublishedArticles = cache(async (channel?: ContentChannel, range?: PublicationRange): Promise<PublishedArticleCard[]> => {
   let cards: PublishedArticleCard[];
   if (contentStore() instanceof FileContentStore) {
@@ -205,16 +236,7 @@ export const getPublishedArticles = cache(async (channel?: ContentChannel, range
       ...item, failures: item.qualityReport.checks.filter((check) => !check.passed).map((check) => check.name),
     }));
   } else {
-    const fields = range ? cardColumns + ",quality_report->'checks' AS checks" : cardColumns;
-    const rows = await newsSql().query(
-      `SELECT ${fields} FROM news_articles WHERE status='published'
-       AND ($1::text IS NULL OR (COALESCE(product_category, '') = ANY($2::text[])) = ($1='blog'))
-       ${range ? "AND published_at >= $3 AND published_at < $4" : ""}`,
-      [channel ?? null, legacyThirdPartyBlogFamilies, ...(range ? [range.start, range.end] : [])],
-    );
-    cards = rows.map((row) => ({
-      ...toCard(row), failures: array<ContentQualityReport["checks"][number]>(row.checks).filter((check) => !check.passed).map((check) => check.name),
-    }));
+    cards = channel === "news" && !range ? await readPublicNewsCards() : await readCards(channel, range);
   }
   const bySlug = new Map(cards.map((article) => [article.slug, presentArticle(article)]));
   for (const item of industryEditions) {

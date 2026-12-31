@@ -240,6 +240,7 @@ export type NewsPublishResult = {
 };
 
 export async function publishDailyNews(options: { dryRun: boolean }): Promise<NewsPublishResult> {
+  if (!isAutoPublishEnabled()) return { dryRun: options.dryRun, status: "blocked", reasons: ["News automation is retired."] };
   const now = new Date();
   const store = contentStore();
   const state = await store.read();
