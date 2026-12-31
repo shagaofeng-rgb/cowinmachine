@@ -137,7 +137,6 @@ export class NeonContentStore implements ContentStore {
         JSON.stringify(article.image ? [article.image] : []), article.internalLinks, "https://cowinmachine.com/blog/" + article.slug,
         JSON.stringify(article.qualityReport), article.publishedAt ?? null, article.createdAt, article.updatedAt],
     );
-    if (rows.length === 1) expirePublicArticles();
     return rows.length === 1;
   }
 
@@ -184,22 +183,15 @@ const readFilePublicArticles = cache(async () => {
     .sort((a,b) => (b.publishedAt ?? "").localeCompare(a.publishedAt ?? "") || a.slug.localeCompare(b.slug));
 });
 
-// Only cache the public Neon projection. Admin date ranges and local files are live.
-const publicArticleTag = "cowinmachine:published-articles:v1";
+// Only published News cards have no external writer. Keep all Blog, mixed
+// sitemap, detail and admin reads live so a new webhook post is visible even
+// when another deployment handled the write.
+const publicArticleTag = "cowinmachine:published-news-cards:v2";
 const publicArticleOptions = { revalidate: 7200, tags: [publicArticleTag] };
 
 export function expirePublicArticles() {
   revalidateTag(publicArticleTag, { expire: 0 });
 }
-
-const readPublicArticle = unstable_cache(async (slug: string) => {
-  const rows = await newsSql().query(
-    `SELECT ${cardColumns}, content, status, product_id, application_scenario, topic_key, citations,
-      internal_links, quality_report, created_at FROM news_articles WHERE slug = $1 AND status = 'published' LIMIT 1`,
-    [slug],
-  );
-  return rows[0] ? presentArticle(toArticle(rows[0])) : null;
-}, [publicArticleTag, "detail"], publicArticleOptions);
 
 export const getPublishedArticle = cache(async (slug: string) => {
   const edition = industryEditions.find(item => item.slug === slug);
@@ -208,7 +200,12 @@ export const getPublishedArticle = cache(async (slug: string) => {
     const article = (await readFilePublicArticles()).find((item) => item.slug === slug);
     return article && presentArticle(article);
   }
-  return (await readPublicArticle(slug)) ?? undefined;
+  const rows = await newsSql().query(
+    `SELECT ${cardColumns}, content, status, product_id, application_scenario, topic_key, citations,
+      internal_links, quality_report, created_at FROM news_articles WHERE slug = $1 AND status = 'published' LIMIT 1`,
+    [slug],
+  );
+  return rows[0] ? presentArticle(toArticle(rows[0])) : undefined;
 });
 
 type PublicationRange = { start: string; end: string };
@@ -226,9 +223,9 @@ async function readCards(channel?: ContentChannel, range?: PublicationRange): Pr
   }));
 }
 
-const readPublicCards = unstable_cache(
-  (channel: ContentChannel | null) => readCards(channel ?? undefined),
-  [publicArticleTag, "cards"],
+const readPublicNewsCards = unstable_cache(
+  () => readCards("news"),
+  [publicArticleTag],
   publicArticleOptions,
 );
 
@@ -239,7 +236,7 @@ export const getPublishedArticles = cache(async (channel?: ContentChannel, range
       ...item, failures: item.qualityReport.checks.filter((check) => !check.passed).map((check) => check.name),
     }));
   } else {
-    cards = range ? await readCards(channel, range) : await readPublicCards(channel ?? null);
+    cards = channel === "news" && !range ? await readPublicNewsCards() : await readCards(channel, range);
   }
   const bySlug = new Map(cards.map((article) => [article.slug, presentArticle(article)]));
   for (const item of industryEditions) {
