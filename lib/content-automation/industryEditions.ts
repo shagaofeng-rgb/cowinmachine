@@ -2,6 +2,66 @@ import type { ContentArticle } from "@/types/content-automation";
 
 export const industryEditions: ContentArticle[] = [
   {
+    "id": "22c53d6a-6f53-54d1-9174-ed3efe0d2f8c",
+    "slug": "fy300-water-well-rig-250m-drilling-intervals",
+    "title": "Can an FY300 drill a 300 mm water well to 250 m?",
+    "summary": "Both figures fall within the rig’s catalogue limits. A drilling contractor still needs to check the final 50 m with the proposed tooling and circulation system.",
+    "body": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product.\n\nGarissa County in Kenya dated its Lot 1 borehole invitation 8 December 2026. The bill of quantities lists 300 mm drilling in three intervals, from the surface to 100 m, then to 200 m and finally to 250 m. The stated tender deadline was 15 December.\n\n## Read the last drilling item first\n\nThe final 50 m still calls for a 300 mm hole. A plan that reaches the target depth by stepping down to a smaller bit would change the work being priced. Check the drilling column separately from the casing schedule.\n\nThe FY300 Water-Well Drilling Rig lists a hole range of 140–325 mm and a drilling depth of 300 m. We’d shortlist it for review, then check the proposed bit, string and air or mud supply at full depth. The two catalogue entries alone don’t confirm that combination in the local formation.\n\n## Five holes can need different support\n\nKeep the intervals on each bore log even when the quantities match. A change in ground can alter the drilling method or the equipment needed to clear cuttings.\n\nFor an FY300 review, send the diameter by depth, anticipated ground, casing programme and details of the compressor or mud pump already available. Identify which site has the tightest access for the rig and support vehicle.\n\n[View the FY300 water-well drilling rig](/products/drilling-equipment/rig-fy300-150)\n\nInvitation dated 8 December 2026.",
+    "channel": "news",
+    "productFamily": "drilling-equipment",
+    "productUrl": "/products/drilling-equipment/rig-fy300-150",
+    "industry": "Water well construction",
+    "scenario": "Reviewing a 300 mm bore through the last 50 m",
+    "similarityKey": "fy300-water-well-rig-250m-drilling-intervals",
+    "sources": [
+      {
+        "id": "9dda3ccc35035a78",
+        "name": "County Government of Garissa · Proposed Drilling of Boreholes Lot 1 · CGG/T/WS/01/2026-2027",
+        "url": "https://tenders.go.ke/storage/Documents/1796748343027-proposed-drilling-of-boreholes-lot-1.pdf",
+        "publishedAt": "2026-12-08",
+        "sourceQuality": "primary",
+        "primaryFact": "Garissa County in Kenya dated its Lot 1 borehole invitation 8 December 2026. The bill of quantities lists 300 mm drilling in three intervals, from the surface to 100 m, then to 200 m and finally to 250 m. The stated tender deadline was 15 December."
+      }
+    ],
+    "internalLinks": [
+      "/products/drilling-equipment/rig-fy300-150"
+    ],
+    "image": {
+      "src": "/editorial/fy300-water-well-rig-250m-drilling-intervals.webp",
+      "alt": "A tracked water well rig with a drill bit and casing laid out on a rack",
+      "source": "cowin-machine-authorized",
+      "licenseStatus": "not-required"
+    },
+    "status": "published",
+    "createdAt": "2027-01-02T10:02:40+08:00",
+    "updatedAt": "2027-01-02T10:02:40+08:00",
+    "publishedAt": "2027-01-02T10:02:40+08:00",
+    "discoveryStatus": "crawl-status-unknown",
+    "qualityReport": {
+      "passed": true,
+      "checks": [
+        {
+          "name": "source",
+          "passed": true,
+          "detail": "https://tenders.go.ke/storage/Documents/1796748343027-proposed-drilling-of-boreholes-lot-1.pdf"
+        },
+        {
+          "name": "illustration",
+          "passed": true,
+          "detail": "AI-generated illustration of a typical setting. The image does not depict the reported event or a specific product."
+        },
+        {
+          "name": "archive",
+          "passed": true,
+          "detail": "Token Jaccard comparison against live news listing titles and excerpts."
+        }
+      ],
+      "titleSimilarity": 0.1579,
+      "bodySimilarity": 0.0807,
+      "internalLinkCount": 1
+    }
+  },
+  {
     "id": "f2f71324-5923-5aea-a918-3c512adae81a",
     "slug": "diesel-light-tower-separate-service-truck",
     "title": "When the service truck moves, does the light go with it?",
